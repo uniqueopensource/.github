@@ -1,7 +1,7 @@
 # Unique
 
 We build open-source tools for developers. Our projects help you run AI locally, review spreadsheets, check development environments, and track changes across release branches. We also make a racing game from your GitHub contributions.
-
+ 
 [Browse the project guides and install options on UniqueOSS.com](https://uniqueoss.com/#projects).
 
 [![Suggest an idea](https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/suggest-idea.svg)](https://github.com/uniqueopensource/.github/issues/new) [![Explore repositories](https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/repositories.svg)](https://github.com/orgs/uniqueopensource/repositories)
