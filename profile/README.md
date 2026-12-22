@@ -16,18 +16,9 @@
 ## Windows apps
 
 <p align="center">
-  <a href="https://apps.microsoft.com/detail/9PF359P96KNV"><picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/clipfit-dark.svg">
-      <img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/clipfit-light.svg" width="266" alt="ClipFit Free on the Microsoft Store. Trim clips and export an MP4 under a size limit.">
-    </picture></a>
-  <a href="https://apps.microsoft.com/detail/9N0M2Z9SDDPW"><picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/reportlaunch-dark.svg">
-      <img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/reportlaunch-light.svg" width="266" alt="ReportLaunch on the Microsoft Store. Check Excel and CSV reports for duplicate keys.">
-    </picture></a>
-  <a href="https://apps.microsoft.com/detail/9PPBKDL7W68K"><picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/resetready-dark.svg">
-      <img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/resetready-light.svg" width="266" alt="ResetReady on the Microsoft Store. Check your backup before you reset Windows.">
-    </picture></a>
+  <a href="https://apps.microsoft.com/detail/9PF359P96KNV"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/clipfit-dark.svg"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/clipfit-light.svg" width="266" alt="ClipFit Free on the Microsoft Store. Trim clips and export an MP4 under a size limit."></picture></a>
+  <a href="https://apps.microsoft.com/detail/9N0M2Z9SDDPW"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/reportlaunch-dark.svg"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/reportlaunch-light.svg" width="266" alt="ReportLaunch on the Microsoft Store. Check Excel and CSV reports for duplicate keys."></picture></a>
+  <a href="https://apps.microsoft.com/detail/9PPBKDL7W68K"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/resetready-dark.svg"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/resetready-light.svg" width="266" alt="ResetReady on the Microsoft Store. Check your backup before you reset Windows."></picture></a>
 </p>
 
 [All apps on the Microsoft Store](https://apps.microsoft.com/search/publisher?name=uniqueoss) · [ClipFit editing guide](https://uniqueoss.com/docs/clipfit)
