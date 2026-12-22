@@ -7,33 +7,28 @@
 
 <p align="center">
   <strong><a href="https://uniqueoss.com/">UniqueOSS</a></strong> builds Windows apps and open-source tools for developers.<br>
-  <a href="#windows-apps"><strong>Windows apps</strong></a> &nbsp;·&nbsp;
-  <a href="#vs-code-extensions"><strong>VS Code extensions</strong></a> &nbsp;·&nbsp;
-  <a href="#more-projects"><strong>More projects</strong></a> &nbsp;·&nbsp;
-  <a href="https://uniqueoss.com/#packages"><strong>Packages ↗</strong></a>
+  <a href="#windows-apps"><strong>Windows&nbsp;apps</strong></a> &nbsp;·&nbsp;
+  <a href="#vs-code-extensions"><strong>VS&nbsp;Code&nbsp;extensions</strong></a> &nbsp;·&nbsp;
+  <a href="#more-projects"><strong>More&nbsp;projects</strong></a> &nbsp;·&nbsp;
+  <a href="https://uniqueoss.com/#packages"><strong>Packages</strong></a>
 </p>
 
 ## Windows apps
 
-<table>
-  <tr>
-    <td align="center" valign="top" width="33%">
-      <a href="https://apps.microsoft.com/detail/9PF359P96KNV"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/clipfit.png" alt="" width="52" height="52"><br><strong>ClipFit Free</strong></a>
-      <p>Trim clips and export an MP4 under a size limit.</p>
-      <a href="https://apps.microsoft.com/detail/9PF359P96KNV"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/microsoft-store.svg" alt="Download ClipFit Free from the Microsoft Store" width="145"></a>
-    </td>
-    <td align="center" valign="top" width="33%">
-      <a href="https://apps.microsoft.com/detail/9N0M2Z9SDDPW"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/reportlaunch.png" alt="" width="52" height="52"><br><strong>ReportLaunch</strong></a>
-      <p>Check Excel and CSV reports for duplicate keys.</p>
-      <a href="https://apps.microsoft.com/detail/9N0M2Z9SDDPW"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/microsoft-store.svg" alt="Download ReportLaunch from the Microsoft Store" width="145"></a>
-    </td>
-    <td align="center" valign="top" width="33%">
-      <a href="https://apps.microsoft.com/detail/9PPBKDL7W68K"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/resetready.png" alt="" width="52" height="52"><br><strong>ResetReady</strong></a>
-      <p>Check your backup before you reset Windows.</p>
-      <a href="https://apps.microsoft.com/detail/9PPBKDL7W68K"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/microsoft-store.svg" alt="Download ResetReady from the Microsoft Store" width="145"></a>
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <a href="https://apps.microsoft.com/detail/9PF359P96KNV"><picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/clipfit-dark.svg">
+      <img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/clipfit-light.svg" width="266" alt="ClipFit Free on the Microsoft Store. Trim clips and export an MP4 under a size limit.">
+    </picture></a>
+  <a href="https://apps.microsoft.com/detail/9N0M2Z9SDDPW"><picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/reportlaunch-dark.svg">
+      <img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/reportlaunch-light.svg" width="266" alt="ReportLaunch on the Microsoft Store. Check Excel and CSV reports for duplicate keys.">
+    </picture></a>
+  <a href="https://apps.microsoft.com/detail/9PPBKDL7W68K"><picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/resetready-dark.svg">
+      <img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/resetready-light.svg" width="266" alt="ResetReady on the Microsoft Store. Check your backup before you reset Windows.">
+    </picture></a>
+</p>
 
 [All apps on the Microsoft Store](https://apps.microsoft.com/search/publisher?name=uniqueoss) · [ClipFit editing guide](https://uniqueoss.com/docs/clipfit)
 
@@ -48,19 +43,19 @@
     </td>
     <td align="center" valign="top" width="50%">
       <a href="https://github.com/uniqueopensource/windowssetupdoctor"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/windowssetupdoctor.png" alt="" width="52" height="52"><br><strong>Windows Setup Doctor</strong></a>
-      <p>See why VS Code and PowerShell find different versions of Python or Node.js.</p>
+      <p>Compare Python and Node.js versions in VS Code and PowerShell.</p>
       <a href="https://marketplace.visualstudio.com/items?itemName=uniqueoss.windowssetupdoctor"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/vs-code.svg" alt="Install Windows Setup Doctor from the VS Code Marketplace"></a> <a href="https://open-vsx.org/extension/uniqueoss/windowssetupdoctor"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/open-vsx.svg" alt="Get Windows Setup Doctor on Open VSX"></a>
     </td>
   </tr>
   <tr>
     <td align="center" valign="top" width="50%">
       <a href="https://github.com/uniqueopensource/mergecrew"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/mergecrew.png" alt="" width="52" height="52"><br><strong>MergeCrew</strong></a>
-      <p>Run coding agents in separate Git worktrees and review their changes.</p>
+      <p>Run coding agents in separate worktrees and review their changes.</p>
       <a href="https://marketplace.visualstudio.com/items?itemName=uniqueoss.mergecrew"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/vs-code.svg" alt="Install MergeCrew from the VS Code Marketplace"></a>
     </td>
     <td align="center" valign="top" width="50%">
       <a href="https://github.com/uniqueopensource/permissionproof"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/permissionproof.png" alt="" width="52" height="52"><br><strong>PermissionProof</strong></a>
-      <p>Get suggestions and catch errors as you write permission rules in JSON.</p>
+      <p>Catch errors and get suggestions while writing JSON permission rules.</p>
       <a href="https://marketplace.visualstudio.com/items?itemName=uniqueoss.permissionproof"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/vs-code.svg" alt="Install PermissionProof from the VS Code Marketplace"></a>
     </td>
   </tr>
