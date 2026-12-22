@@ -54,8 +54,7 @@
 
 [All extensions on the VS Code Marketplace](https://marketplace.visualstudio.com/publishers/uniqueoss) · [Open VSX](https://open-vsx.org/namespace/uniqueoss)
 
-<details>
-<summary><strong>Install from the terminal or open a setup guide</strong></summary>
+### Install from the terminal or open a setup guide
 
 Run the command for the extension you want. The `code` command must be on your `PATH`.
 
@@ -70,8 +69,6 @@ For TwinFork on Windows, open your project in WSL2. [Watch a checkout replay](ht
 
 [Windows Setup Doctor downloads](https://github.com/uniqueopensource/windowssetupdoctor/releases/tag/v1.0.0) · [Share feedback](https://github.com/uniqueopensource/windowssetupdoctor/discussions/1) · [MergeCrew setup](https://github.com/uniqueopensource/mergecrew#start-here-vs-code) · [PermissionProof guide](https://github.com/uniqueopensource/permissionproof/blob/main/docs/guide.md)
 
-</details>
-
 ## More projects
 
 - **Choosing tools for a project?** [Browse Developer Toolkit A–Z](https://github.com/uniqueopensource/developerfieldbook) by language or by what you want to build.
@@ -79,8 +76,7 @@ For TwinFork on Windows, open your project in WSL2. [Watch a checkout replay](ht
 - **Upgrading Immich or Nextcloud?** [Plan the upgrade with VersionHop](https://github.com/uniqueopensource/VersionHop) and export a checklist.
 - **Ready for a race?** [Play Commit Rally](https://uniqueopensource.github.io/commit-rally/) on a track built from your GitHub contributions.
 
-<details>
-<summary><strong>Notebooks, spreadsheets and local AI</strong></summary>
+### Notebooks, spreadsheets and local AI
 
 | Project | What you can do | Get started |
 | --- | --- | --- |
@@ -90,10 +86,7 @@ For TwinFork on Windows, open your project in WSL2. [Watch a checkout replay](ht
 | [Unique Interface](https://github.com/uniqueopensource/unique-interface) | Turn a Python function into a browser app. | [![Unique Interface on PyPI](https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/pypi.svg)](https://pypi.org/project/unique-interface/) · [Container](https://github.com/uniqueopensource/unique-interface/pkgs/container/unique-interface) · [Guide](https://uniqueoss.com/docs/unique-interface) |
 | [UniqueChat](https://github.com/uniqueopensource/uniquechat) | Download a model once, then chat with local files offline. | [![uniquechat on PyPI](https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/pypi.svg)](https://pypi.org/project/uniquechat/) · [Guide](https://uniqueoss.com/docs/uniquechat) |
 
-</details>
-
-<details>
-<summary><strong>GitHub Actions</strong></summary>
+### GitHub Actions
 
 | Action | What it does | Get started |
 | --- | --- | --- |
@@ -107,10 +100,7 @@ For TwinFork on Windows, open your project in WSL2. [Watch a checkout replay](ht
 | [PromptSentinel](https://github.com/uniqueopensource/PromptSentinel) | Check issues and comments for hidden instructions before an AI agent reads them. | [Workflow](https://github.com/uniqueopensource/PromptSentinel#readme) · [Guide](https://uniqueoss.com/docs/promptsentinel) |
 | [Traffic Dashboard](https://github.com/uniqueopensource/traffic-dashboard) | Chart repository views and clones. [Preview the charts](https://github.com/uniqueopensource/traffic-dashboard#traffic-dashboard). | [Workflow](https://github.com/uniqueopensource/traffic-dashboard#install) · [Guide](https://uniqueoss.com/docs/traffic-dashboard) |
 
-</details>
-
-<details>
-<summary><strong>Project setup, local data and packages</strong></summary>
+### Project setup, local data and packages
 
 | Project | What you can do | Get started |
 | --- | --- | --- |
@@ -121,8 +111,6 @@ For TwinFork on Windows, open your project in WSL2. [Watch a checkout replay](ht
 | [TwinFork](https://github.com/uniqueopensource/TwinFork) | Branch test data and replay a failure locally. | [CLI, Docker and MCP](https://uniqueoss.com/#twinforkPackages) · [Homebrew](https://github.com/uniqueopensource/homebrewtwinfork) |
 | [PermissionProof](https://github.com/uniqueopensource/permissionproof) | Test the same permission rule in your UI, API and database. | [![PermissionProof on npm](https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/npm.svg)](https://www.npmjs.com/package/permissionproof) [![PermissionProof on PyPI](https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/pypi.svg)](https://pypi.org/project/permissionproof/) · [Install options](https://uniqueoss.com/#permissionproof-packages) |
 | [Windows Setup Doctor](https://github.com/uniqueopensource/windowssetupdoctor) | Compare Windows development environments from the command line. | [![Windows Setup Doctor on npm](https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/npm.svg)](https://www.npmjs.com/package/@unique50101/windowssetupdoctor) [![Windows Setup Doctor on PyPI](https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/pypi.svg)](https://pypi.org/project/windowssetupdoctor/) · [Guide](https://uniqueoss.com/docs/windowssetupdoctor) |
-
-</details>
 
 ---
 
