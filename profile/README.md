@@ -1,34 +1,146 @@
-# Unique
+<a href="https://uniqueoss.com/#projects">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/uniqueoss.png">
+    <img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/uniqueoss.gif" width="100%" alt="Unique Open Source — Software for the builders. Explore UniqueOSS projects.">
+  </picture>
+</a>
 
-We build open-source tools for developers. Our projects help you run AI locally, review spreadsheets, check development environments, and track changes across release branches. We also make a racing game from your GitHub contributions.
- 
-[Browse the project guides and install options on UniqueOSS.com](https://uniqueoss.com/#projects).
+<p align="center">
+  <strong><a href="https://uniqueoss.com/">UniqueOSS</a></strong> builds Windows apps and open-source tools for developers.<br>
+  <a href="#windows-apps"><strong>Windows apps</strong></a> &nbsp;·&nbsp;
+  <a href="#vs-code-extensions"><strong>VS Code extensions</strong></a> &nbsp;·&nbsp;
+  <a href="#more-projects"><strong>More projects</strong></a> &nbsp;·&nbsp;
+  <a href="https://uniqueoss.com/#packages"><strong>Packages ↗</strong></a>
+</p>
 
-[![Suggest an idea](https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/suggest-idea.svg)](https://github.com/uniqueopensource/.github/issues/new) [![Explore repositories](https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/repositories.svg)](https://github.com/orgs/uniqueopensource/repositories)
+## Windows apps
 
-## Try something in a few minutes
+<table>
+  <tr>
+    <td align="center" valign="top" width="33%">
+      <a href="https://apps.microsoft.com/detail/9PF359P96KNV"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/clipfit.png" alt="" width="52" height="52"><br><strong>ClipFit Free</strong></a>
+      <p>Trim clips and export an MP4 under a size limit.</p>
+      <a href="https://apps.microsoft.com/detail/9PF359P96KNV"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/microsoft-store.svg" alt="Download ClipFit Free from the Microsoft Store" width="145"></a>
+    </td>
+    <td align="center" valign="top" width="33%">
+      <a href="https://apps.microsoft.com/detail/9N0M2Z9SDDPW"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/reportlaunch.png" alt="" width="52" height="52"><br><strong>ReportLaunch</strong></a>
+      <p>Check Excel and CSV reports for duplicate keys.</p>
+      <a href="https://apps.microsoft.com/detail/9N0M2Z9SDDPW"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/microsoft-store.svg" alt="Download ReportLaunch from the Microsoft Store" width="145"></a>
+    </td>
+    <td align="center" valign="top" width="33%">
+      <a href="https://apps.microsoft.com/detail/9PPBKDL7W68K"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/resetready.png" alt="" width="52" height="52"><br><strong>ResetReady</strong></a>
+      <p>Check your backup before you reset Windows.</p>
+      <a href="https://apps.microsoft.com/detail/9PPBKDL7W68K"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/microsoft-store.svg" alt="Download ResetReady from the Microsoft Store" width="145"></a>
+    </td>
+  </tr>
+</table>
 
-- **Developing on Windows?** [Install Windows Setup Doctor](https://marketplace.visualstudio.com/items?itemName=uniqueoss.windowssetupdoctor) and compare the tools VS Code and PowerShell can see. [Share feedback](https://github.com/uniqueopensource/windowssetupdoctor/discussions/1).
-- **A notebook won't run?** [Try Notebook Doctor in Colab](https://colab.research.google.com/github/uniqueopensource/notebookdoctor/blob/main/examples/NotebookDoctor.ipynb) and see what to fix first.
-- **Want a quick game?** [Play Commit Rally](https://uniqueopensource.github.io/commit-rally/) and share a lap.
+[All apps on the Microsoft Store](https://apps.microsoft.com/search/publisher?name=uniqueoss) · [ClipFit editing guide](https://uniqueoss.com/docs/clipfit)
 
-## Our projects
+## VS Code extensions
 
-| Project | What you can do | Docs |
+<table>
+  <tr>
+    <td align="center" valign="top" width="50%">
+      <a href="https://github.com/uniqueopensource/TwinFork"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/twinfork.png" alt="" width="52" height="52"><br><strong>TwinFork</strong></a>
+      <p>Replay a failed checkout and step back to the request that caused it.</p>
+      <a href="https://marketplace.visualstudio.com/items?itemName=uniqueoss.twinfork"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/vs-code.svg" alt="Install TwinFork from the VS Code Marketplace"></a> <a href="https://open-vsx.org/extension/uniqueoss/twinfork"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/open-vsx.svg" alt="Get TwinFork on Open VSX"></a>
+    </td>
+    <td align="center" valign="top" width="50%">
+      <a href="https://github.com/uniqueopensource/windowssetupdoctor"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/windowssetupdoctor.png" alt="" width="52" height="52"><br><strong>Windows Setup Doctor</strong></a>
+      <p>See why VS Code and PowerShell find different versions of Python or Node.js.</p>
+      <a href="https://marketplace.visualstudio.com/items?itemName=uniqueoss.windowssetupdoctor"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/vs-code.svg" alt="Install Windows Setup Doctor from the VS Code Marketplace"></a> <a href="https://open-vsx.org/extension/uniqueoss/windowssetupdoctor"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/open-vsx.svg" alt="Get Windows Setup Doctor on Open VSX"></a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="50%">
+      <a href="https://github.com/uniqueopensource/mergecrew"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/mergecrew.png" alt="" width="52" height="52"><br><strong>MergeCrew</strong></a>
+      <p>Run coding agents in separate Git worktrees and review their changes.</p>
+      <a href="https://marketplace.visualstudio.com/items?itemName=uniqueoss.mergecrew"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/vs-code.svg" alt="Install MergeCrew from the VS Code Marketplace"></a>
+    </td>
+    <td align="center" valign="top" width="50%">
+      <a href="https://github.com/uniqueopensource/permissionproof"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/permissionproof.png" alt="" width="52" height="52"><br><strong>PermissionProof</strong></a>
+      <p>Get suggestions and catch errors as you write permission rules in JSON.</p>
+      <a href="https://marketplace.visualstudio.com/items?itemName=uniqueoss.permissionproof"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/vs-code.svg" alt="Install PermissionProof from the VS Code Marketplace"></a>
+    </td>
+  </tr>
+</table>
+
+[All extensions on the VS Code Marketplace](https://marketplace.visualstudio.com/publishers/uniqueoss) · [Open VSX](https://open-vsx.org/namespace/uniqueoss)
+
+<details>
+<summary><strong>Install from the terminal or open a setup guide</strong></summary>
+
+Run the command for the extension you want. The `code` command must be on your `PATH`.
+
+| Setup guide | Install command |
+| --- | --- |
+| [TwinFork](https://uniqueoss.com/docs/twinfork) | `code --install-extension uniqueoss.twinfork` |
+| [Windows Setup Doctor](https://uniqueoss.com/docs/windowssetupdoctor) | `code --install-extension uniqueoss.windowssetupdoctor` |
+| [MergeCrew](https://uniqueoss.com/docs/mergecrew) | `code --install-extension uniqueoss.mergecrew` |
+| [PermissionProof](https://uniqueoss.com/docs/permissionproof) | `code --install-extension uniqueoss.permissionproof` |
+
+For TwinFork on Windows, open your project in WSL2. [Watch a checkout replay](https://github.com/uniqueopensource/TwinFork#replay-a-checkout-in-vs-code) or [set up another editor or AI client](https://github.com/uniqueopensource/TwinFork/tree/main/clients).
+
+[Windows Setup Doctor downloads](https://github.com/uniqueopensource/windowssetupdoctor/releases/tag/v1.0.0) · [Share feedback](https://github.com/uniqueopensource/windowssetupdoctor/discussions/1) · [MergeCrew setup](https://github.com/uniqueopensource/mergecrew#start-here-vs-code) · [PermissionProof guide](https://github.com/uniqueopensource/permissionproof/blob/main/docs/guide.md)
+
+</details>
+
+## More projects
+
+- **Choosing tools for a project?** [Browse Developer Toolkit A–Z](https://github.com/uniqueopensource/developerfieldbook) by language or by what you want to build.
+- **A notebook won't run?** [Open the Notebook Doctor demo in Colab](https://colab.research.google.com/github/uniqueopensource/notebookdoctor/blob/main/examples/NotebookDoctor.ipynb) to find the first broken cell.
+- **Upgrading Immich or Nextcloud?** [Plan the upgrade with VersionHop](https://github.com/uniqueopensource/VersionHop) and export a checklist.
+- **Ready for a race?** [Play Commit Rally](https://uniqueopensource.github.io/commit-rally/) on a track built from your GitHub contributions.
+
+<details>
+<summary><strong>Notebooks, spreadsheets and local AI</strong></summary>
+
+| Project | What you can do | Get started |
 | --- | --- | --- |
-| [EnvBridge](https://github.com/uniqueopensource/envbridge) | Convert Python notebooks between Colab, Kaggle, Jupyter and VS Code with cell-by-cell migration notes. | [Guide](https://uniqueoss.com/docs/envbridge) |
-| [Depyore](https://github.com/uniqueopensource/depyore) | Rebuild older Python and Node.js environments and test whether a Python dependency update broke the project. | [Guide](https://uniqueoss.com/docs/depyore) |
-| [Notebook Doctor](https://github.com/uniqueopensource/notebookdoctor) | Diagnose Python notebooks and see cell-by-cell fixes. [Open the Colab demo](https://colab.research.google.com/github/uniqueopensource/notebookdoctor/blob/main/examples/NotebookDoctor.ipynb). | [Guide](https://uniqueoss.com/docs/notebookdoctor) |
-| [PromptSentinel](https://github.com/uniqueopensource/PromptSentinel) | Scan GitHub text for hidden prompt injection and flag workflows that pass untrusted event text into privileged agent jobs. | [Guide](https://uniqueoss.com/docs/promptsentinel) |
-| [Redo](https://github.com/uniqueopensource/redo) | See which manual QA checks to repeat after a new push to a pull request. [Install the GitHub Action](https://github.com/marketplace/actions/redo-manual-qa). | [Guide](https://uniqueoss.com/docs/redo) |
-| [Unique Interface](https://github.com/uniqueopensource/unique-interface) | Turn a Python function into a shareable browser app. [PyPI](https://pypi.org/project/unique-interface/) · [GitHub Packages](https://github.com/uniqueopensource/unique-interface/pkgs/container/unique-interface). | [Guide](https://uniqueoss.com/docs/unique-interface) |
-| [uniquechat](https://github.com/uniqueopensource/uniquechat) | Pick a Hugging Face model, attach a file, and chat locally. Once the model is downloaded, you can use it offline. | [Guide](https://uniqueoss.com/docs/uniquechat) |
-| [SheetReview](https://github.com/uniqueopensource/unique-sheetreview) | Scan a CSV or Excel file for data-quality issues. Export a review copy that highlights the affected cells and suggests fixes. | [Guide](https://uniqueoss.com/docs/unique-sheetreview) |
-| [Project Ready](https://github.com/uniqueopensource/project-ready) | Check a Node.js project for missing dependencies, incompatible Node versions, and missing environment variables before handing it to a teammate. | [Guide](https://uniqueoss.com/docs/project-ready) |
-| [Commit Rally](https://github.com/uniqueopensource/commit-rally) | Turn your GitHub contributions into a racetrack, drive a lap, and challenge someone to beat your time. [Play a lap](https://uniqueopensource.github.io/commit-rally/). | [Guide](https://uniqueoss.com/docs/commit-rally) |
-| [Traffic Dashboard](https://github.com/uniqueopensource/traffic-dashboard) | Archive GitHub traffic and show README-ready charts for views, unique visitors, full clones, and unique cloners. [See the sample dashboard](https://github.com/uniqueopensource/traffic-dashboard#traffic-dashboard). | [Guide](https://uniqueoss.com/docs/traffic-dashboard) |
-| [Backport Revert Alert](https://github.com/uniqueopensource/backport-revert-alert) | When a pull request reverts a fix, see which release branches received it and which backport pull requests are still open. | [Guide](https://uniqueoss.com/docs/backport-revert-alert) |
-| [PermissionProof](https://github.com/uniqueopensource/permissionproof) | Check whether the same permission rule holds in your frontend, API, and database. [Choose an install option](https://uniqueoss.com/#permissionproof-packages) · [Read the guide](https://github.com/uniqueopensource/permissionproof/blob/main/docs/guide.md). | [Guide](https://uniqueoss.com/docs/permissionproof) |
-| [Windows Setup Doctor](https://github.com/uniqueopensource/windowssetupdoctor) | Diagnose Python, pip, Node and npm setup differences on Windows without changing your machine. [Download 1.0.0](https://github.com/uniqueopensource/windowssetupdoctor/releases/tag/v1.0.0). | [Guide](https://uniqueoss.com/docs/windowssetupdoctor) |
-| [MergeCrew](https://github.com/uniqueopensource/mergecrew) | Queue live coding-agent tasks in VS Code and review their proposed changes. [Setup guide](https://github.com/uniqueopensource/mergecrew#start-here-vs-code). | [Guide](https://uniqueoss.com/docs/mergecrew) |
-| [BranchState](https://github.com/uniqueopensource/branchstate) | Snapshot local app state and restore it into a separate writable environment. Source preview; no packaged release. [Build from source](https://github.com/uniqueopensource/branchstate#quick-start). | [Guide](https://uniqueoss.com/docs/branchstate) |
+| [EnvBridge](https://github.com/uniqueopensource/envbridge) | Move notebooks between Colab, Kaggle, Jupyter and VS Code. | [![EnvBridge on PyPI](https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/pypi.svg)](https://pypi.org/project/envbridge/) [![Open EnvBridge in Colab](https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/colab.svg)](https://colab.research.google.com/github/uniqueopensource/envbridge/blob/main/examples/EnvBridge.ipynb) · [Guide](https://uniqueoss.com/docs/envbridge) |
+| [Notebook Doctor](https://github.com/uniqueopensource/notebookdoctor) | Find missing files and undefined variables, cell by cell. | [![Notebook Doctor on PyPI](https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/pypi.svg)](https://pypi.org/project/notebookdoctor/) · [Guide](https://uniqueoss.com/docs/notebookdoctor) · [VS Code source](https://github.com/uniqueopensource/notebookdoctor/tree/main/vscode) |
+| [SheetReview](https://github.com/uniqueopensource/unique-sheetreview) | Highlight data issues in a separate copy of a workbook. | [![SheetReview on PyPI](https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/pypi.svg)](https://pypi.org/project/unique-sheetreview/) [![Open SheetReview in Colab](https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/colab.svg)](https://colab.research.google.com/github/uniqueopensource/unique-sheetreview/blob/main/SheetReview.ipynb) · [Guide](https://uniqueoss.com/docs/unique-sheetreview) |
+| [Unique Interface](https://github.com/uniqueopensource/unique-interface) | Turn a Python function into a browser app. | [![Unique Interface on PyPI](https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/pypi.svg)](https://pypi.org/project/unique-interface/) · [Container](https://github.com/uniqueopensource/unique-interface/pkgs/container/unique-interface) · [Guide](https://uniqueoss.com/docs/unique-interface) |
+| [UniqueChat](https://github.com/uniqueopensource/uniquechat) | Download a model once, then chat with local files offline. | [![uniquechat on PyPI](https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/pypi.svg)](https://pypi.org/project/uniquechat/) · [Guide](https://uniqueoss.com/docs/uniquechat) |
+
+</details>
+
+<details>
+<summary><strong>GitHub Actions</strong></summary>
+
+| Action | What it does | Get started |
+| --- | --- | --- |
+| [TwinFork](https://github.com/uniqueopensource/TwinFork) | Compare the results of the same test on two Git revisions. | [![TwinFork on GitHub Marketplace](https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/marketplace.svg)](https://github.com/marketplace/actions/twinfork-behavioral-check) · [Guide](https://uniqueoss.com/docs/twinfork) |
+| [Windows Setup Doctor](https://github.com/uniqueopensource/windowssetupdoctor) | Check Python and Node.js on a Windows runner. | [![Windows Setup Doctor on GitHub Marketplace](https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/marketplace.svg)](https://github.com/marketplace/actions/windows-setup-doctor-by-uniqueoss) · [Guide](https://uniqueoss.com/docs/windowssetupdoctor) |
+| [PermissionProof](https://github.com/uniqueopensource/permissionproof) | Check that permission tests cover the rules you approved. | [![PermissionProof on GitHub Marketplace](https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/marketplace.svg)](https://github.com/marketplace/actions/permissionproof) · [Guide](https://uniqueoss.com/docs/permissionproof) |
+| [Depyore](https://github.com/uniqueopensource/depyore) | Find runtime and dependency clues in an older project. | [![Depyore on GitHub Marketplace](https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/marketplace.svg)](https://github.com/marketplace/actions/depyore-project-recovery-scan) · [Guide](https://uniqueoss.com/docs/depyore) |
+| [Redo](https://github.com/uniqueopensource/redo) | See which manual tests to repeat after a pull request changes. | [![Redo on GitHub Marketplace](https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/marketplace.svg)](https://github.com/marketplace/actions/redo-manual-qa) · [Guide](https://uniqueoss.com/docs/redo) |
+| [Backport Revert Alert](https://github.com/uniqueopensource/backport-revert-alert) | Find release branches that received a fix you just reverted. | [![Backport Revert Alert on GitHub Marketplace](https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/marketplace.svg)](https://github.com/marketplace/actions/backport-revert-alert) · [Guide](https://uniqueoss.com/docs/backport-revert-alert) |
+| [Commit Rally](https://github.com/uniqueopensource/commit-rally) | Turn a GitHub contribution calendar into a racetrack. | [![Commit Rally on GitHub Marketplace](https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/marketplace.svg)](https://github.com/marketplace/actions/commit-rally) · [Guide](https://uniqueoss.com/docs/commit-rally) |
+| [PromptSentinel](https://github.com/uniqueopensource/PromptSentinel) | Check issues and comments for hidden instructions before an AI agent reads them. | [Workflow](https://github.com/uniqueopensource/PromptSentinel#readme) · [Guide](https://uniqueoss.com/docs/promptsentinel) |
+| [Traffic Dashboard](https://github.com/uniqueopensource/traffic-dashboard) | Chart repository views and clones. [Preview the charts](https://github.com/uniqueopensource/traffic-dashboard#traffic-dashboard). | [Workflow](https://github.com/uniqueopensource/traffic-dashboard#install) · [Guide](https://uniqueoss.com/docs/traffic-dashboard) |
+
+</details>
+
+<details>
+<summary><strong>Project setup, local data and packages</strong></summary>
+
+| Project | What you can do | Get started |
+| --- | --- | --- |
+| [Depyore](https://github.com/uniqueopensource/depyore) | Rebuild an old Python or Node.js environment and test dependency changes. | [![Depyore on PyPI](https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/pypi.svg)](https://pypi.org/project/depyore/) · [Guide](https://uniqueoss.com/docs/depyore) |
+| [Project Ready](https://github.com/uniqueopensource/project-ready) | Find missing packages, environment variables and incompatible Node.js versions. | [![Project Ready beta on npm](https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/npm.svg)](https://www.npmjs.com/package/@unique50101/project-ready) · [Guide](https://uniqueoss.com/docs/project-ready) |
+| [BranchState](https://github.com/uniqueopensource/branchstate) | Restore a snapshot into a separate workspace. Source preview. | [Build from source](https://github.com/uniqueopensource/branchstate#quick-start) · [Guide](https://uniqueoss.com/docs/branchstate) |
+| [NeuroCloak](https://github.com/uniqueopensource/NeuroCloak) | Inspect strings in a file without running it. | [Guide](https://uniqueoss.com/docs/neurocloak) |
+| [TwinFork](https://github.com/uniqueopensource/TwinFork) | Branch test data and replay a failure locally. | [CLI, Docker and MCP](https://uniqueoss.com/#twinforkPackages) · [Homebrew](https://github.com/uniqueopensource/homebrewtwinfork) |
+| [PermissionProof](https://github.com/uniqueopensource/permissionproof) | Test the same permission rule in your UI, API and database. | [![PermissionProof on npm](https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/npm.svg)](https://www.npmjs.com/package/permissionproof) [![PermissionProof on PyPI](https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/pypi.svg)](https://pypi.org/project/permissionproof/) · [Install options](https://uniqueoss.com/#permissionproof-packages) |
+| [Windows Setup Doctor](https://github.com/uniqueopensource/windowssetupdoctor) | Compare Windows development environments from the command line. | [![Windows Setup Doctor on npm](https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/npm.svg)](https://www.npmjs.com/package/@unique50101/windowssetupdoctor) [![Windows Setup Doctor on PyPI](https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/pypi.svg)](https://pypi.org/project/windowssetupdoctor/) · [Guide](https://uniqueoss.com/docs/windowssetupdoctor) |
+
+</details>
+
+---
+
+<p align="center">
+  <a href="https://github.com/uniqueopensource/.github/issues/new"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/suggest-idea.svg" alt="Suggest an idea"></a>
+  <a href="https://github.com/orgs/uniqueopensource/repositories"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/repositories.svg" alt="Explore repositories"></a>
+</p>
