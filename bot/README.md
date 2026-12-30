@@ -19,13 +19,15 @@ One bot for all UniqueOSS projects. It runs on GitHub Actions, so there is no se
 
 It never removes an assignee because of inactivity.
 
+Issues and comments are handled right away. New and merged pull requests are checked once an hour, because GitHub blocks the `pull_request_target` trigger on public repositories by default. GitHub can delay scheduled runs, and it pauses them after 60 days without activity in a repository.
+
 ## Start by hand
 
 In a project, open **Actions, UniqueOSS bot, Run workflow** and choose a task.
 
 - `post-issues` posts one issue from the title and text you enter. Without a title it posts up to 5 from `.github/planned-issues.json`, a list of objects with `title`, `body` and `labels`. Titles that already exist are skipped.
 - `release-notes` saves a draft release from the pull requests merged since the last release. Review it before you publish it.
-- `check-replies` updates the `needs reply` labels now.
+- `check-now` runs the hourly check of pull requests and slow replies now.
 
 ## Set up once
 

@@ -4,6 +4,7 @@ import * as lib from './lib.mjs'
 const COLORS = { ci: '1d76db', testing: '0e8a16', dependencies: '0366d6', documentation: '0075ca', 'needs reply': 'e99695', 'needs info': 'fef2c0' }
 const WAIT = 48 * 3600e3
 const MAX_TAKEN = 2
+const RECENT = 7 * 864e5
 const names = (item) => (item.labels ?? []).map((l) => l.name)
 
 export function bot({ api, actions = api, repo, now = Date.now, log = console.log, testCommand = '' }) {
@@ -28,8 +29,8 @@ export function bot({ api, actions = api, repo, now = Date.now, log = console.lo
   }
   const unlabel = (n, name) => orNull(api.del(`${base}/issues/${n}/labels/${encodeURIComponent(name)}`))
   async function firstTime(user, number) {
-    const rows = await api.get(`${base}/issues?state=all&creator=${encodeURIComponent(user.login)}&per_page=2`)
-    return rows.every((r) => r.number === number)
+    const [first] = await api.get(`${base}/issues?state=all&creator=${encodeURIComponent(user.login)}&sort=created&direction=asc&per_page=1`)
+    return !first || first.number === number
   }
 
   async function issueOpened(issue) {
@@ -85,17 +86,37 @@ export function bot({ api, actions = api, repo, now = Date.now, log = console.lo
     if (names(issue).includes('needs reply') && (await maintainer(comment.user))) await unlabel(issue.number, 'needs reply')
   }
 
-  async function pullOpened(pr, isNew) {
+  // GitHub blocks pull_request_target on public repositories by default, so a
+  // schedule looks for new and merged pull requests. Each step leaves a trace
+  // on GitHub, which keeps a late or repeated run from doing it twice.
+  const already = async (n, tag) => (await api.all(`${base}/issues/${n}/comments`)).some((c) => c.user?.type === 'Bot' && c.body.startsWith(tag))
+  async function pullOpened(pr) {
     const files = await api.all(`${base}/pulls/${pr.number}/files`, 30)
-    await label(pr.number, lib.labelsFor(files.map((f) => f.filename)))
-    if (isNew && !(await maintainer(pr.user)) && (await firstTime(pr.user, pr.number)))
-      await say(pr.number, `Welcome, and thank you for your first pull request here, @${pr.user.login}. A maintainer will review it. If it solves an issue, write \`Closes #number\` in the description.${testCommand ? `\n\nTo run the main tests on your computer:\n\n\`\`\`sh\n${testCommand}\n\`\`\`` : ''}`)
+    const wanted = lib.labelsFor(files.map((f) => f.filename))
+    if (wanted.length) {
+      // A label that was ever added is left alone, so a maintainer can remove it.
+      const seen = new Set((await api.all(`${base}/issues/${pr.number}/events`)).filter((e) => e.event === 'labeled').map((e) => e.label?.name))
+      await label(pr.number, wanted.filter((l) => !seen.has(l)))
+    }
+    const tag = lib.mark('welcome')
+    if (!(await maintainer(pr.user)) && (await firstTime(pr.user, pr.number)) && !(await already(pr.number, tag)))
+      await say(pr.number, `${tag}\nWelcome, and thank you for your first pull request here, @${pr.user.login}. A maintainer will review it. If it solves an issue, write \`Closes #number\` in the description.${testCommand ? `\n\nTo run the main tests on your computer:\n\n\`\`\`sh\n${testCommand}\n\`\`\`` : ''}`)
   }
   async function pullMerged(pr) {
-    if (await maintainer(pr.user)) return
+    const tag = lib.mark('thanks')
+    if ((await maintainer(pr.user)) || (await already(pr.number, tag))) return
     const open = await api.all(`${base}/issues?state=open&labels=${encodeURIComponent('good first issue')}`)
     const next = open.find((i) => !i.pull_request && !i.assignees.length)
-    await say(pr.number, `This is merged. Thank you for your work, @${pr.user.login}.${next ? `\n\nIf you would like another one, #${next.number} is free. Comment \`/take\` there to have it assigned to you.` : ''}`)
+    await say(pr.number, `${tag}\nThis is merged. Thank you for your work, @${pr.user.login}.${next ? `\n\nIf you would like another one, #${next.number} is free. Comment \`/take\` there to have it assigned to you.` : ''}`)
+  }
+  async function pullRequests() {
+    const recent = (at) => at && now() - Date.parse(at) < RECENT
+    for (const pr of await api.all(`${base}/pulls?state=open`)) if (recent(pr.created_at)) await pullOpened(pr)
+    for (const pr of await api.get(`${base}/pulls?state=closed&sort=updated&direction=desc&per_page=100`)) if (recent(pr.merged_at)) await pullMerged(pr)
+  }
+  async function hourly() {
+    await pullRequests()
+    await slowReplies()
   }
 
   async function checksFinished(run) {
@@ -200,12 +221,10 @@ export function bot({ api, actions = api, repo, now = Date.now, log = console.lo
   async function handle(name, event, inputs = {}) {
     if (name === 'issues' && event.action === 'opened') return issueOpened(event.issue)
     if (name === 'issue_comment' && event.action === 'created') return commented(event.issue, event.comment)
-    if (name === 'pull_request_target' && ['opened', 'reopened'].includes(event.action)) return pullOpened(event.pull_request, event.action === 'opened')
-    if (name === 'pull_request_target' && event.action === 'closed' && event.pull_request.merged) return pullMerged(event.pull_request)
     if (name === 'workflow_run') return checksFinished(event.workflow_run)
-    if (name === 'schedule') return slowReplies()
+    if (name === 'schedule') return hourly()
     if (name === 'workflow_dispatch' && inputs.task === 'post-issues') return postIssues(inputs)
-    if (name === 'workflow_dispatch' && inputs.task === 'check-replies') return slowReplies()
+    if (name === 'workflow_dispatch' && inputs.task === 'check-now') return hourly()
     log('Nothing to do for this event.')
   }
   return { handle, summary, draftRelease }

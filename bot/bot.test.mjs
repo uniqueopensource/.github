@@ -9,7 +9,7 @@ const user = (login, type = 'User') => ({ login, type })
 const issue = (number, o = {}) => ({ number, title: 'Something ' + number, body: '', state: 'open', user: user('boss'), labels: [], assignees: [], comments: 0, created_at: ago(1), ...o })
 
 // A small in-memory GitHub, enough for the routes the bot uses.
-function hub({ issues = [], comments = {}, reviews = {}, files = [], pulls = [], releases = [], jobs = [], logs = '', isPrivate = true, contents } = {}) {
+function hub({ issues = [], comments = {}, reviews = {}, files = [], pulls = [], releases = [], events = [], jobs = [], logs = '', isPrivate = true, contents } = {}) {
   const calls = [], labels = new Set(['bug', 'help wanted'])
   const find = (n) => issues.find((i) => i.number === n)
   const none = () => { throw Object.assign(new Error('missing'), { status: 404 }) }
@@ -36,7 +36,8 @@ function hub({ issues = [], comments = {}, reviews = {}, files = [], pulls = [],
     if ((m = p.match(/^\/issues\/(\d+)\/comments$/))) return method === 'GET' ? comments[m[1]] ?? [] : {}
     if (/^\/pulls\/\d+\/files$/.test(p)) return files
     if ((m = p.match(/^\/pulls\/(\d+)\/reviews$/))) return reviews[m[1]] ?? []
-    if (p === '/pulls') return pulls
+    if (/^\/issues\/\d+\/events$/.test(p)) return events
+    if (p === '/pulls') return pulls.filter((x) => !q.get('state') || !x.state || x.state === q.get('state'))
     if (p === '/releases') return method === 'GET' ? releases : { html_url: 'draft' }
     if (/\/jobs$/.test(p)) return { jobs }
     if (p === '/contents/.github/planned-issues.json') return contents ? { content: Buffer.from(JSON.stringify(contents)).toString('base64') } : none()
@@ -102,18 +103,32 @@ test('pull requests are labelled from their files', async () => {
   assert.deepEqual(lib.labelsFor(['.github/workflows/ci.yml', 'README.md', 'test/a.test.js', 'src/a.js', 'Cargo.lock']), ['ci', 'dependencies', 'documentation', 'testing'])
   assert.deepEqual(lib.labelsFor(['src/contest.js', 'src/latest/a.js']), [])
   const pr = issue(7, { user: user('new'), pull_request: {} })
-  const h = hub({ issues: [pr], files: [{ filename: 'docs/a.md' }] })
-  await h.bot.handle('pull_request_target', { action: 'opened', pull_request: pr })
+  const open = { ...pr, pull_request: undefined }
+  const h = hub({ issues: [pr, issue(9, { user: user('new') })], pulls: [open], files: [{ filename: 'docs/a.md' }, { filename: 'go.mod' }], events: [{ event: 'labeled', label: { name: 'dependencies' } }] })
+  await h.bot.handle('schedule', {})
+  assert.equal(h.said().length, 1)
   assert.match(h.said()[0], /first pull request/)
-  assert.ok(h.calls.some((c) => c[2]?.labels?.includes('documentation')))
+  // dependencies was added before and then removed by a person, so it stays off.
+  assert.deepEqual(h.calls.find((c) => /issues\/7\/labels$/.test(c[1]))[2].labels, ['documentation'])
+})
+test('the hourly check never greets or thanks twice, and leaves old pull requests alone', async () => {
+  const bots = (name) => [{ user: user('uniqueoss[bot]', 'Bot'), created_at: ago(1), body: lib.mark(name) + '\nhi' }]
+  const pr = issue(7, { user: user('new'), pull_request: {} })
+  const done = { number: 8, state: 'closed', merged_at: ago(3), user: user('new') }
+  const h = hub({ issues: [pr], pulls: [{ ...pr, pull_request: undefined }, done], comments: { 7: bots('welcome'), 8: bots('thanks') } })
+  await h.bot.handle('schedule', {})
+  assert.equal(h.calls.length, 0)
+  const old = hub({ issues: [], pulls: [{ ...pr, created_at: ago(400) }, { ...done, merged_at: ago(400) }] })
+  await old.bot.handle('schedule', {})
+  assert.equal(old.calls.length, 0)
 })
 test('a merge brings thanks and a free issue', async () => {
   const gfi = [{ name: 'good first issue' }]
-  const h = hub({ issues: [issue(1, { labels: gfi, assignees: [user('x')] }), issue(2, { labels: gfi })] })
-  await h.bot.handle('pull_request_target', { action: 'closed', pull_request: { number: 9, merged: true, user: user('new') } })
-  assert.match(h.said()[0], /#2 is free/)
-  await h.bot.handle('pull_request_target', { action: 'closed', pull_request: { number: 9, merged: false, user: user('new') } })
+  const issues = [issue(1, { labels: gfi, assignees: [user('x')] }), issue(2, { labels: gfi })]
+  const h = hub({ issues, pulls: [{ number: 9, state: 'closed', merged_at: ago(2), user: user('new') }, { number: 10, state: 'closed', merged_at: null, user: user('new') }, { number: 11, state: 'closed', merged_at: ago(2), user: user('boss') }] })
+  await h.bot.handle('workflow_dispatch', { inputs: {} }, { task: 'check-now' })
   assert.equal(h.said().length, 1)
+  assert.match(h.said()[0], /#2 is free/)
 })
 const run = { id: 4, workflow_id: 8, name: 'CI', event: 'pull_request', conclusion: 'failure', head_sha: 'abcdef1234', head_branch: 'fix', head_repository: { owner: { login: 'new' } } }
 test('a failed check is explained and hostile log text stays inside the code block', async () => {
