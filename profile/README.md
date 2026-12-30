@@ -1,7 +1,7 @@
 <a href="https://uniqueoss.com/#projects">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/uniqueoss.png">
-    <img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/uniqueoss.gif" width="100%" alt="Unique Open Source — Software for the builders. Explore UniqueOSS projects.">
+    <img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/uniqueoss.gif" width="100%" alt="Unique Open Source — Software for the developers. Explore UniqueOSS projects.">
   </picture>
 </a>
 
