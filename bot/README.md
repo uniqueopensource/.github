@@ -1,0 +1,48 @@
+# UniqueOSS bot
+
+One bot for all UniqueOSS projects. It runs on GitHub Actions, so there is no server. The code is here, and each project has one small file, `.github/workflows/uniqueoss-bot.yml`.
+
+## What it does
+
+| When | What happens |
+| --- | --- |
+| Someone opens their first issue or pull request | A welcome comment |
+| A bug report has no version, system or steps | It asks for them and adds `needs info` |
+| A new issue looks like an open one | It links the similar issues. It never closes anything |
+| Someone comments `/take` | The issue is assigned to them, up to two at a time |
+| Someone comments `/drop` | The issue is free again |
+| A pull request is opened | Labels are added from the changed files |
+| Checks fail on a pull request | One comment names the failed step and tests. It is updated when the checks run again |
+| A contributor's pull request is merged | Thanks, and a link to a free `good first issue` |
+| A contributor has waited 2 days for an answer | The `needs reply` label. It is removed after a maintainer answers |
+| Every Monday | A summary in a private repository |
+
+It never removes an assignee because of inactivity.
+
+## Start by hand
+
+In a project, open **Actions, UniqueOSS bot, Run workflow** and choose a task.
+
+- `post-issues` posts one issue from the title and text you enter. Without a title it posts up to 5 from `.github/planned-issues.json`, a list of objects with `title`, `body` and `labels`. Titles that already exist are skipped.
+- `release-notes` saves a draft release from the pull requests merged since the last release. Review it before you publish it.
+- `check-replies` updates the `needs reply` labels now.
+
+## Set up once
+
+1. [Create a GitHub App](https://github.com/organizations/uniqueopensource/settings/apps/new) for the organization. Turn off **Webhook, Active**.
+2. Under repository permissions, set **Issues** and **Pull requests** to read and write. Nothing else is needed.
+3. Create a private key, then install the app on the projects.
+4. In the organization settings, open **Secrets and variables, Actions**. Add the variable `BOT_CLIENT_ID` and the secret `BOT_PRIVATE_KEY` with the full text of the key file. Give the projects and this repository access.
+5. For the weekly summary, install the app on one private repository too, and add the variable `BOT_SUMMARY_REPO`, for example `uniqueopensource/name`.
+
+Until step 4 is done, the bot's jobs are skipped. Release notes work without the app. Never commit the private key.
+
+## Safety
+
+- It never checks out or runs code from a pull request.
+- Text from issues, titles and logs is treated as data.
+- The app token lasts one hour at most and covers issues and pull requests only.
+
+## Change it
+
+Run `node --test bot/bot.test.mjs` with Node.js 22 or newer. A change merged here applies to every project, so review it with care. To add a project, copy the workflow file into it and add the name to `bot/repos.json`.

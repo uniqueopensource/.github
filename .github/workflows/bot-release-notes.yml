@@ -1,0 +1,26 @@
+name: Draft release notes
+on:
+  workflow_call:
+    inputs:
+      version:
+        type: string
+        required: true
+permissions: {}
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          repository: uniqueopensource/.github
+          ref: main
+          persist-credentials: false
+      # Saves a draft only. Publishing stays a manual step.
+      - run: node bot/main.mjs release
+        env:
+          BOT_TOKEN: ${{ github.token }}
+          INPUT_VERSION: ${{ inputs.version }}

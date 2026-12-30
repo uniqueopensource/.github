@@ -1,0 +1,178 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { bot, weekly } from './tasks.mjs'
+import * as lib from './lib.mjs'
+
+const NOW = Date.parse('2027-01-10T00:00:00Z')
+const ago = (h) => new Date(NOW - h * 3600e3).toISOString()
+const user = (login, type = 'User') => ({ login, type })
+const issue = (number, o = {}) => ({ number, title: 'Something ' + number, body: '', state: 'open', user: user('boss'), labels: [], assignees: [], comments: 0, created_at: ago(1), ...o })
+
+// A small in-memory GitHub, enough for the routes the bot uses.
+function hub({ issues = [], comments = {}, reviews = {}, files = [], pulls = [], releases = [], jobs = [], logs = '', isPrivate = true, contents } = {}) {
+  const calls = [], labels = new Set(['bug', 'help wanted'])
+  const find = (n) => issues.find((i) => i.number === n)
+  const none = () => { throw Object.assign(new Error('missing'), { status: 404 }) }
+  async function call(method, path, body) {
+    if (method !== 'GET') calls.push([method, path, body])
+    const u = new URL('http://x' + path), p = decodeURIComponent(u.pathname).replace(/^\/repos\/[^/]+\/[^/]+/, '')
+    const q = u.searchParams
+    let m
+    if (p === '') return { private: isPrivate }
+    if ((m = p.match(/^\/collaborators\/(.+)\/permission$/))) return { permission: m[1] === 'boss' ? 'admin' : 'read' }
+    if ((m = p.match(/^\/labels\/(.+)$/))) return labels.has(m[1]) ? {} : none()
+    if (p === '/labels') return labels.add(body.name), {}
+    if (p === '/issues' && method === 'GET')
+      return issues.filter((i) => (q.get('state') === 'all' || i.state === 'open') && (!q.get('creator') || i.user.login === q.get('creator')) &&
+        (!q.get('assignee') || i.assignees.some((a) => a.login === q.get('assignee'))) && (!q.get('labels') || i.labels.some((l) => l.name === q.get('labels'))))
+    if (p === '/issues') return { number: 900 + calls.length, title: body.title }
+    if ((m = p.match(/^\/issues\/(\d+)$/))) return find(+m[1])
+    if ((m = p.match(/^\/issues\/(\d+)\/assignees$/))) {
+      const i = find(+m[1])
+      if (method === 'POST') i.assignees.push(...body.assignees.map((l) => user(l)))
+      else i.assignees = i.assignees.filter((a) => !body.assignees.includes(a.login))
+      return i
+    }
+    if ((m = p.match(/^\/issues\/(\d+)\/comments$/))) return method === 'GET' ? comments[m[1]] ?? [] : {}
+    if (/^\/pulls\/\d+\/files$/.test(p)) return files
+    if ((m = p.match(/^\/pulls\/(\d+)\/reviews$/))) return reviews[m[1]] ?? []
+    if (p === '/pulls') return pulls
+    if (p === '/releases') return method === 'GET' ? releases : { html_url: 'draft' }
+    if (/\/jobs$/.test(p)) return { jobs }
+    if (p === '/contents/.github/planned-issues.json') return contents ? { content: Buffer.from(JSON.stringify(contents)).toString('base64') } : none()
+    return {}
+  }
+  const api = { call, all: (p) => call('GET', p), get: (p) => call('GET', p), post: (p, b) => call('POST', p, b), patch: (p, b) => call('PATCH', p, b), del: (p, b) => call('DELETE', p, b), text: async () => logs }
+  const said = () => calls.filter((c) => /\/comments(\/\d+)?$/.test(c[1])).map((c) => c[2].body)
+  return { api, calls, said, bot: bot({ api, repo: 'o/r', now: () => NOW, log() {}, testCommand: 'npm test' }) }
+}
+const comment = (h, i, login, body) => h.bot.handle('issue_comment', { action: 'created', issue: i, comment: { user: user(login), body } })
+
+test('a new contributor gets one comment with welcome, details and similar issues', async () => {
+  const mine = issue(5, { title: 'Export crash with empty table names', user: user('new') })
+  const h = hub({ issues: [mine, issue(2, { title: 'Crash when export has empty table names' }), issue(3, { title: 'Dark theme' })] })
+  await h.bot.handle('issues', { action: 'opened', issue: mine })
+  assert.equal(h.said().length, 1)
+  assert.match(h.said()[0], /first issue/)
+  assert.match(h.said()[0], /version you use/)
+  assert.match(h.said()[0], /#2/)
+  assert.doesNotMatch(h.said()[0], /#3/)
+  assert.ok(h.calls.some((c) => c[2]?.labels?.includes('needs info')))
+})
+test('maintainers and complete reports are left alone', async () => {
+  const boss = issue(5, { title: 'It crashes' })
+  const h = hub({ issues: [boss] })
+  await h.bot.handle('issues', { action: 'opened', issue: boss })
+  assert.equal(h.calls.length, 0)
+  assert.deepEqual(lib.missingDetails('v0.1.0 on Windows 11\n1. run it'), [])
+  assert.equal(lib.isBugReport({ title: 'Support error codes', labels: [{ name: 'enhancement' }] }), false)
+})
+test('/take assigns, refuses a taken issue and stops at two', async () => {
+  const a = issue(1), b = issue(2), c = issue(3)
+  const h = hub({ issues: [a, b, c] })
+  await comment(h, a, 'ann', '/take')
+  assert.equal(a.assignees[0].login, 'ann')
+  await comment(h, a, 'bob', '/take')
+  assert.deepEqual(a.assignees.map((x) => x.login), ['ann'])
+  assert.match(h.said().at(-1), /already working/)
+  await comment(h, b, 'ann', ' /TAKE ')
+  await comment(h, c, 'ann', '/take')
+  assert.equal(c.assignees.length, 0)
+  assert.match(h.said().at(-1), /already have 2/)
+})
+test('/drop only removes the person who asks, and text that mentions a command is ignored', async () => {
+  const a = issue(1, { assignees: [user('ann')] })
+  const h = hub({ issues: [a] })
+  await comment(h, a, 'bob', '/drop')
+  await comment(h, a, 'bob', 'I will /take this later')
+  assert.equal(h.calls.length, 0)
+  await comment(h, a, 'ann', '/drop')
+  assert.equal(a.assignees.length, 0)
+})
+test('the first assignee wins when two people take an issue together', async () => {
+  const a = issue(1)
+  const h = hub({ issues: [a] })
+  const get = h.api.get
+  h.api.get = async (p) => (/issues\/1$/.test(p) ? { ...a, assignees: [] } : get(p))
+  a.assignees.push(user('ann'))
+  await comment(h, a, 'bob', '/take')
+  assert.deepEqual(a.assignees.map((x) => x.login), ['ann'])
+})
+test('pull requests are labelled from their files', async () => {
+  assert.deepEqual(lib.labelsFor(['.github/workflows/ci.yml', 'README.md', 'test/a.test.js', 'src/a.js', 'Cargo.lock']), ['ci', 'dependencies', 'documentation', 'testing'])
+  assert.deepEqual(lib.labelsFor(['src/contest.js', 'src/latest/a.js']), [])
+  const pr = issue(7, { user: user('new'), pull_request: {} })
+  const h = hub({ issues: [pr], files: [{ filename: 'docs/a.md' }] })
+  await h.bot.handle('pull_request_target', { action: 'opened', pull_request: pr })
+  assert.match(h.said()[0], /first pull request/)
+  assert.ok(h.calls.some((c) => c[2]?.labels?.includes('documentation')))
+})
+test('a merge brings thanks and a free issue', async () => {
+  const gfi = [{ name: 'good first issue' }]
+  const h = hub({ issues: [issue(1, { labels: gfi, assignees: [user('x')] }), issue(2, { labels: gfi })] })
+  await h.bot.handle('pull_request_target', { action: 'closed', pull_request: { number: 9, merged: true, user: user('new') } })
+  assert.match(h.said()[0], /#2 is free/)
+  await h.bot.handle('pull_request_target', { action: 'closed', pull_request: { number: 9, merged: false, user: user('new') } })
+  assert.equal(h.said().length, 1)
+})
+const run = { id: 4, workflow_id: 8, name: 'CI', event: 'pull_request', conclusion: 'failure', head_sha: 'abcdef1234', head_branch: 'fix', head_repository: { owner: { login: 'new' } } }
+test('a failed check is explained and hostile log text stays inside the code block', async () => {
+  const h = hub({ pulls: [{ number: 9, head: { sha: run.head_sha } }], jobs: [{ id: 1, name: 'test', conclusion: 'failure', steps: [{ name: 'Run tests', conclusion: 'failure' }] }],
+    logs: '2027-01-01T00:00:00.123Z \x1b[31mnot ok 3 - adds``` @everyone\x1b[0m\nok 4 - fine\n--- FAIL: TestA (0.00s)' })
+  await h.bot.handle('workflow_run', { workflow_run: run })
+  const s = h.said()[0]
+  assert.match(s, /test, at step: Run tests/)
+  assert.match(s, /--- FAIL: TestA/)
+  assert.match(s, /npm test/)
+  assert.equal(s.match(/```/g).length, 4)
+  assert.doesNotMatch(s, /ok 4 - fine/)
+})
+test('a later pass updates the old comment, and stale commits are ignored', async () => {
+  const old = { id: 77, user: user('uniqueoss[bot]', 'Bot'), body: lib.mark('checks-8') + '\nfailed' }
+  const h = hub({ pulls: [{ number: 9, head: { sha: run.head_sha } }], comments: { 9: [{ ...old, id: 5, user: user('fake') }, old] } })
+  await h.bot.handle('workflow_run', { workflow_run: { ...run, conclusion: 'success' } })
+  assert.deepEqual(h.calls.map((c) => c.slice(0, 2)), [['PATCH', '/repos/o/r/issues/comments/77']])
+  const other = hub({ pulls: [{ number: 9, head: { sha: 'newer' } }] })
+  await other.bot.handle('workflow_run', { workflow_run: run })
+  assert.equal(other.calls.length, 0)
+})
+test('needs reply follows the last person who wrote', async () => {
+  const mk = (n, o) => issue(n, { user: user('new'), created_at: ago(100), comments: 1, ...o })
+  const h = hub({
+    issues: [mk(1), mk(2), mk(3, { created_at: ago(5), comments: 0 }), mk(4, { labels: [{ name: 'needs reply' }] }), mk(5), issue(6, { created_at: ago(500) })],
+    comments: { 1: [{ user: user('new'), created_at: ago(60), body: 'hello?' }], 2: [{ user: user('boss'), created_at: ago(60), body: 'hi' }],
+      4: [{ user: user('boss'), created_at: ago(1), body: 'done' }], 5: [{ user: user('boss'), created_at: ago(90), body: 'yes' }, { user: user('ann'), created_at: ago(80), body: '/take' }] },
+  })
+  await h.bot.handle('schedule', {})
+  assert.deepEqual(h.calls.filter((c) => c[0] === 'POST' && /issues/.test(c[1])).map((c) => c[1]), ['/repos/o/r/issues/1/labels'])
+  assert.deepEqual(h.calls.filter((c) => c[0] === 'DELETE').map((c) => c[1]), ['/repos/o/r/issues/4/labels/needs%20reply'])
+})
+test('nobody is ever unassigned for being inactive', async () => {
+  const h = hub({ issues: [issue(1, { assignees: [user('ann')], created_at: ago(9000) })] })
+  await h.bot.handle('schedule', {})
+  assert.equal(h.calls.length, 0)
+})
+test('posting issues is limited to five and skips titles that exist', async () => {
+  const contents = Array.from({ length: 9 }, (_, i) => ({ title: 'Plan ' + i }))
+  const h = hub({ issues: [issue(1, { title: 'Plan 0', state: 'closed' })], contents })
+  await h.bot.handle('workflow_dispatch', { inputs: {} }, { task: 'post-issues', count: '50' })
+  assert.deepEqual(h.calls.map((c) => c[2].title), ['Plan 1', 'Plan 2', 'Plan 3', 'Plan 4', 'Plan 5'])
+})
+test('release notes are a draft, grouped, without mentions from titles', async () => {
+  const pull = (number, title, label, merged) => ({ number, title, labels: label ? [{ name: label }] : [], merged_at: merged, user: user('ann') })
+  const h = hub({ releases: [{ tag_name: 'v0.1.0', published_at: ago(100) }], pulls: [pull(1, 'Old', 'bug', ago(200)), pull(2, 'Fix @team crash', 'bug', ago(5)), pull(3, 'Rejected', '', null)] })
+  await h.bot.draftRelease('v0.2.0')
+  const r = h.calls[0][2]
+  assert.equal(r.draft, true)
+  assert.match(r.body, /## Fixes/)
+  assert.doesNotMatch(r.body, /@team|Old|Rejected/)
+  await assert.rejects(h.bot.draftRelease('v0.1.0'), /already exists/)
+  await assert.rejects(h.bot.draftRelease('latest'), /Use a version/)
+})
+test('the weekly summary refuses a public repository', async () => {
+  const items = [issue(1, { title: 'Help', user: user('new') })]
+  const h = hub({ issues: items })
+  await weekly({ api: h.api, target: 'o/private', repos: ['o/r'], now: () => NOW, log() {} })
+  assert.match(h.calls[0][2].body, /Issues waiting for a reply: 1/)
+  await assert.rejects(weekly({ api: hub({ isPrivate: false }).api, target: 'o/pub', repos: [], now: () => NOW }), /must be private/)
+})
