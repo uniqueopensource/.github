@@ -14,7 +14,6 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/uniqueopensource/.github/blob/main/SPONSORS.md"><img src="https://img.shields.io/badge/%E2%99%A1%20Sponsor%20UniqueOSS-111111?style=for-the-badge" alt="Sponsor UniqueOSS"></a>
   <a href="https://github.com/sponsors/KPhanindraReddy"><img src="https://img.shields.io/badge/GitHub%20Sponsors-EA4AAA?style=for-the-badge&amp;logo=githubsponsors&amp;logoColor=white" alt="Sponsor K. Phanindra Reddy on GitHub Sponsors"></a><br>
   <a href="mailto:contact@uniqueoss.com?subject=UniqueOSS%20sponsorship&amp;body=Hi%20UniqueOSS%2C%0D%0A%0D%0AWe%20are%20interested%20in%20supporting%20your%20work.%0D%0AProject%20of%20interest%3A%20%0D%0AFunding%20or%20credits%20offered%3A%20%0D%0ADuration%3A%20%0D%0ACompany%20and%20contact%3A%20%0D%0A">Email us about funding or infrastructure credits</a>
 </p>
