@@ -1,0 +1,222 @@
+import { orNull } from './api.mjs'
+import * as lib from './lib.mjs'
+
+const COLORS = { ci: '1d76db', testing: '0e8a16', dependencies: '0366d6', documentation: '0075ca', 'needs reply': 'e99695', 'needs info': 'fef2c0' }
+const WAIT = 48 * 3600e3
+const MAX_TAKEN = 2
+const names = (item) => (item.labels ?? []).map((l) => l.name)
+
+export function bot({ api, actions = api, repo, now = Date.now, log = console.log, testCommand = '' }) {
+  const base = `/repos/${repo}`
+  const roles = new Map()
+  async function maintainer(user) {
+    if (!user) return false
+    if (user.type === 'Bot') return true
+    if (!roles.has(user.login)) {
+      const r = await orNull(api.get(`${base}/collaborators/${encodeURIComponent(user.login)}/permission`))
+      roles.set(user.login, ['admin', 'write'].includes(r?.permission))
+    }
+    return roles.get(user.login)
+  }
+  const say = (n, body) => api.post(`${base}/issues/${n}/comments`, { body })
+  async function label(n, labels) {
+    if (!labels.length) return
+    for (const name of labels)
+      if (!(await orNull(api.get(`${base}/labels/${encodeURIComponent(name)}`))))
+        await api.post(`${base}/labels`, { name, color: COLORS[name] ?? 'ededed' })
+    await api.post(`${base}/issues/${n}/labels`, { labels })
+  }
+  const unlabel = (n, name) => orNull(api.del(`${base}/issues/${n}/labels/${encodeURIComponent(name)}`))
+  async function firstTime(user, number) {
+    const rows = await api.get(`${base}/issues?state=all&creator=${encodeURIComponent(user.login)}&per_page=2`)
+    return rows.every((r) => r.number === number)
+  }
+
+  async function issueOpened(issue) {
+    if (await maintainer(issue.user)) return
+    const parts = []
+    if (await firstTime(issue.user, issue.number))
+      parts.push(`Welcome, and thank you for opening your first issue here, @${issue.user.login}.`)
+    const missing = lib.isBugReport(issue) ? lib.missingDetails(issue.body) : []
+    if (missing.length) {
+      parts.push(`To look into this, we also need:\n\n${missing.map((m) => '- ' + m).join('\n')}\n\nPlease remove passwords, keys and private paths before you share output.`)
+      await label(issue.number, ['needs info'])
+    }
+    const same = lib.duplicates(issue, await api.all(`${base}/issues?state=open`))
+    if (same.length)
+      parts.push(`These open issues look similar: ${same.map((s) => '#' + s.number).join(', ')}. If one of them covers your problem, please add your details there. A maintainer decides whether to close this one.`)
+    if (parts.length) await say(issue.number, parts.join('\n\n'))
+  }
+
+  async function take(issue, user) {
+    const fresh = await api.get(`${base}/issues/${issue.number}`)
+    if (fresh.state !== 'open') return say(issue.number, `@${user.login}, this issue is already closed.`)
+    if (fresh.assignees.some((a) => a.login === user.login)) return say(issue.number, `@${user.login}, this issue is already yours.`)
+    if (fresh.assignees.length)
+      return say(issue.number, `@${user.login}, someone is already working on this one. You can pick another from the [good first issues](https://github.com/${repo}/labels/good%20first%20issue).`)
+    if (!(await maintainer(user))) {
+      const mine = (await api.all(`${base}/issues?state=open&assignee=${encodeURIComponent(user.login)}`)).filter((i) => !i.pull_request)
+      if (mine.length >= MAX_TAKEN)
+        return say(issue.number, `@${user.login}, you already have ${mine.length} open issues here (${mine.map((i) => '#' + i.number).join(', ')}). Please finish one, or comment \`/drop\` on it first.`)
+    }
+    const after = await api.post(`${base}/issues/${issue.number}/assignees`, { assignees: [user.login] })
+    if (!after.assignees.some((a) => a.login === user.login)) {
+      await label(issue.number, ['needs reply'])
+      return say(issue.number, `@${user.login}, GitHub did not let me assign this to you. A maintainer will help.`)
+    }
+    // Two people can comment at the same moment. The first assignee keeps it.
+    if (after.assignees[0].login !== user.login) {
+      await api.del(`${base}/issues/${issue.number}/assignees`, { assignees: [user.login] })
+      return say(issue.number, `@${user.login}, someone else took this just before you. Sorry about that.`)
+    }
+    return say(issue.number, `This issue is yours, @${user.login}. When you open a pull request, write \`Closes #${issue.number}\` in its description. If your plans change, comment \`/drop\`.`)
+  }
+  async function drop(issue, user) {
+    const fresh = await api.get(`${base}/issues/${issue.number}`)
+    if (!fresh.assignees.some((a) => a.login === user.login)) return
+    await api.del(`${base}/issues/${issue.number}/assignees`, { assignees: [user.login] })
+    return say(issue.number, `Thanks for letting us know, @${user.login}. This issue is open for anyone again.`)
+  }
+  async function commented(issue, comment) {
+    if (comment.user.type === 'Bot') return
+    const cmd = issue.pull_request ? null : lib.command(comment.body)
+    if (cmd) return cmd === 'take' ? take(issue, comment.user) : drop(issue, comment.user)
+    if (names(issue).includes('needs info') && comment.user.login === issue.user.login) await unlabel(issue.number, 'needs info')
+    if (names(issue).includes('needs reply') && (await maintainer(comment.user))) await unlabel(issue.number, 'needs reply')
+  }
+
+  async function pullOpened(pr, isNew) {
+    const files = await api.all(`${base}/pulls/${pr.number}/files`, 30)
+    await label(pr.number, lib.labelsFor(files.map((f) => f.filename)))
+    if (isNew && !(await maintainer(pr.user)) && (await firstTime(pr.user, pr.number)))
+      await say(pr.number, `Welcome, and thank you for your first pull request here, @${pr.user.login}. A maintainer will review it. If it solves an issue, write \`Closes #number\` in the description.${testCommand ? `\n\nTo run the main tests on your computer:\n\n\`\`\`sh\n${testCommand}\n\`\`\`` : ''}`)
+  }
+  async function pullMerged(pr) {
+    if (await maintainer(pr.user)) return
+    const open = await api.all(`${base}/issues?state=open&labels=${encodeURIComponent('good first issue')}`)
+    const next = open.find((i) => !i.pull_request && !i.assignees.length)
+    await say(pr.number, `This is merged. Thank you for your work, @${pr.user.login}.${next ? `\n\nIf you would like another one, #${next.number} is free. Comment \`/take\` there to have it assigned to you.` : ''}`)
+  }
+
+  async function checksFinished(run) {
+    if (run.event !== 'pull_request' || !['failure', 'success'].includes(run.conclusion)) return
+    const head = `${run.head_repository?.owner?.login}:${run.head_branch}`
+    const pr = (await api.get(`${base}/pulls?state=open&head=${encodeURIComponent(head)}`)).find((p) => p.head.sha === run.head_sha)
+    if (!pr) return log('No open pull request at this commit.')
+    const tag = lib.mark('checks-' + run.workflow_id)
+    const old = (await api.all(`${base}/issues/${pr.number}/comments`)).find((c) => c.user.type === 'Bot' && c.body.startsWith(tag))
+    if (run.conclusion === 'success') {
+      if (old) await api.patch(`${base}/issues/comments/${old.id}`, { body: `${tag}\n**${lib.plain(run.name)}** passes now.` })
+      return
+    }
+    const { jobs } = await actions.get(`${base}/actions/runs/${run.id}/jobs?filter=latest&per_page=100`)
+    const lines = [], tests = new Set()
+    for (const job of jobs.filter((j) => j.conclusion === 'failure').slice(0, 5)) {
+      const steps = job.steps?.filter((s) => s.conclusion === 'failure').map((s) => lib.plain(s.name)) ?? []
+      lines.push(`- ${lib.plain(job.name)}${steps.length ? ', at step: ' + steps.join(', ') : ''}`)
+      try {
+        for (const t of lib.failedTests(await actions.text(`${base}/actions/jobs/${job.id}/logs`))) tests.add(t)
+      } catch (e) { log('Log not available: ' + e.message) }
+    }
+    const body = [tag + `\n**${lib.plain(run.name)}** failed at ${run.head_sha.slice(0, 7)}.`, lines.join('\n')]
+    if (tests.size) body.push('Lines that look like failed tests:\n\n```text\n' + [...tests].slice(0, 10).join('\n') + '\n```')
+    if (testCommand) body.push('To run the main tests on your computer:\n\n```sh\n' + testCommand + '\n```')
+    body.push(`[Open the full log](https://github.com/${repo}/actions/runs/${run.id})`)
+    const text = body.filter(Boolean).join('\n\n')
+    if (old) await api.patch(`${base}/issues/comments/${old.id}`, { body: text })
+    else await say(pr.number, text)
+  }
+
+  async function waitingSince(item) {
+    if (item.user.type === 'Bot') return null
+    let last = { user: item.user, at: item.created_at }
+    const rows = item.comments ? await api.all(`${base}/issues/${item.number}/comments`) : []
+    const events = rows.filter((c) => c.user?.type !== 'Bot' && !lib.command(c.body)).map((c) => ({ user: c.user, at: c.created_at }))
+    if (item.pull_request)
+      for (const r of await api.all(`${base}/pulls/${item.number}/reviews`))
+        if (r.submitted_at && r.user?.type !== 'Bot') events.push({ user: r.user, at: r.submitted_at })
+    for (const e of events) if (Date.parse(e.at) >= Date.parse(last.at)) last = e
+    return (await maintainer(last.user)) ? null : last.at
+  }
+  async function slowReplies() {
+    for (const item of await api.all(`${base}/issues?state=open`)) {
+      const since = await waitingSince(item)
+      const late = since !== null && now() - Date.parse(since) >= WAIT && !item.draft && !names(item).includes('needs info')
+      if (late && !names(item).includes('needs reply')) await label(item.number, ['needs reply'])
+      if (!late && since === null && names(item).includes('needs reply')) await unlabel(item.number, 'needs reply')
+    }
+  }
+
+  async function postIssues({ title, body, count }) {
+    let planned
+    if (title?.trim()) planned = [{ title: title.trim(), body: body ?? '', labels: ['help wanted'] }]
+    else {
+      const file = await orNull(actions.get(`${base}/contents/.github/planned-issues.json`))
+      if (!file) throw new Error('Give a title, or add .github/planned-issues.json to the default branch.')
+      planned = JSON.parse(Buffer.from(file.content, 'base64').toString('utf8'))
+    }
+    if (!Array.isArray(planned) || planned.some((p) => typeof p.title !== 'string' || !p.title.trim())) throw new Error('Every planned issue needs a title.')
+    const limit = Math.min(5, Math.max(1, Number(count) || 1))
+    const known = new Set((await api.all(`${base}/issues?state=all`, 50)).map((i) => i.title))
+    let made = 0
+    for (const p of planned) {
+      if (made === limit) break
+      if (known.has(p.title.trim())) continue
+      const issue = await api.post(`${base}/issues`, { title: p.title.trim(), body: String(p.body ?? ''), labels: p.labels ?? ['help wanted'] })
+      known.add(issue.title)
+      made++
+      log(`Posted #${issue.number}`)
+    }
+    log(`${made} new issue(s) posted.`)
+  }
+
+  async function draftRelease(tag) {
+    if (!/^v?\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$/.test(tag ?? '')) throw new Error('Use a version such as v0.2.0.')
+    const releases = await api.all(`${base}/releases`)
+    if (releases.some((r) => r.tag_name === tag)) throw new Error(`A release or draft for ${tag} already exists.`)
+    const last = releases.filter((r) => !r.draft).sort((a, b) => Date.parse(b.published_at) - Date.parse(a.published_at))[0]
+    const since = last ? Date.parse(last.published_at) : 0
+    const pulls = (await api.all(`${base}/pulls?state=closed&sort=updated&direction=desc`)).filter((p) => p.merged_at && Date.parse(p.merged_at) > since)
+    const compare = last ? `[All changes since ${last.tag_name}](https://github.com/${repo}/compare/${last.tag_name}...${tag})` : ''
+    const made = await api.post(`${base}/releases`, { tag_name: tag, name: tag, draft: true, prerelease: tag.includes('-'), body: lib.releaseNotes(pulls, compare) })
+    log(`Draft saved: ${made.html_url}`)
+  }
+
+  async function summary() {
+    const week = now() - 7 * 864e5
+    const open = await api.all(`${base}/issues?state=open`)
+    const fresh = open.filter((i) => !i.pull_request && Date.parse(i.created_at) >= week)
+    const pulls = [], waiting = []
+    for (const i of open) {
+      const since = await waitingSince(i)
+      const row = `- [${lib.plain(i.title)}](https://github.com/${repo}/${i.pull_request ? 'pull' : 'issues'}/${i.number})`
+      if (i.pull_request && !i.draft && since) pulls.push(row)
+      else if (!i.pull_request && since) waiting.push(row)
+    }
+    const part = (name, rows) => `**${name}: ${rows.length}**${rows.length ? '\n\n' + rows.slice(0, 20).join('\n') + (rows.length > 20 ? `\n- and ${rows.length - 20} more` : '') : ''}`
+    return `## ${repo.split('/')[1]}\n\nNew issues this week: ${fresh.length}. Open in total: ${open.filter((i) => !i.pull_request).length}.\n\n${part('Pull requests waiting for you', pulls)}\n\n${part('Issues waiting for a reply', waiting)}`
+  }
+
+  async function handle(name, event, inputs = {}) {
+    if (name === 'issues' && event.action === 'opened') return issueOpened(event.issue)
+    if (name === 'issue_comment' && event.action === 'created') return commented(event.issue, event.comment)
+    if (name === 'pull_request_target' && ['opened', 'reopened'].includes(event.action)) return pullOpened(event.pull_request, event.action === 'opened')
+    if (name === 'pull_request_target' && event.action === 'closed' && event.pull_request.merged) return pullMerged(event.pull_request)
+    if (name === 'workflow_run') return checksFinished(event.workflow_run)
+    if (name === 'schedule') return slowReplies()
+    if (name === 'workflow_dispatch' && inputs.task === 'post-issues') return postIssues(inputs)
+    if (name === 'workflow_dispatch' && inputs.task === 'check-replies') return slowReplies()
+    log('Nothing to do for this event.')
+  }
+  return { handle, summary, draftRelease }
+}
+
+export async function weekly({ api, target, repos, now = Date.now, log = console.log }) {
+  if (!/^[\w.-]+\/[\w.-]+$/.test(target)) throw new Error('BOT_SUMMARY_REPO must look like uniqueopensource/name.')
+  if (!(await api.get(`/repos/${target}`)).private) throw new Error('The summary repository must be private.')
+  const parts = []
+  for (const repo of repos) parts.push(await bot({ api, repo, now, log }).summary())
+  const day = new Date(now()).toISOString().slice(0, 10)
+  const issue = await api.post(`/repos/${target}/issues`, { title: `Weekly summary, ${day}`, body: parts.join('\n\n').slice(0, 65000) })
+  log(`Summary posted as issue ${issue.number}.`)
+}
