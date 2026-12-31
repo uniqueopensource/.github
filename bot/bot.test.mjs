@@ -173,6 +173,21 @@ test('posting issues is limited to five and skips titles that exist', async () =
   await h.bot.handle('workflow_dispatch', { inputs: {} }, { task: 'post-issues', count: '50' })
   assert.deepEqual(h.calls.map((c) => c[2].title), ['Plan 1', 'Plan 2', 'Plan 3', 'Plan 4', 'Plan 5'])
 })
+test('the hourly run posts one planned issue, then waits', async () => {
+  const contents = [{ title: 'Plan 1', body: 'One' }, { title: 'Plan 2', body: 'Two', labels: ['bug'] }]
+  const botIssue = (hours, o) => issue(7, { user: user('uniqueoss[bot]', 'Bot'), created_at: ago(hours), ...o })
+  const posted = async (issues, plan = contents) => { const h = hub({ issues, contents: plan }); await h.bot.handle('schedule', {}); return h.calls.filter((c) => c[1].endsWith('/issues')).map((c) => c[2].title) }
+  assert.deepEqual(await posted([]), ['Plan 1'])
+  assert.deepEqual(await posted([botIssue(1, { title: 'Plan 1' })]), [])
+  assert.deepEqual(await posted([botIssue(8, { title: 'Plan 1' })]), ['Plan 2'])
+  assert.deepEqual(await posted([botIssue(8, { title: 'A better title', body: 'One\r\n', state: 'closed' })]), ['Plan 2'])
+  assert.deepEqual(await posted([botIssue(20, { title: 'Plan 1' }), botIssue(9, { title: 'Plan 2' })]), [])
+  const ten = (oldest) => Array.from({ length: 10 }, (_, n) => botIssue(n ? 2 + n : oldest, { title: 'Other ' + n }))
+  assert.deepEqual(await posted(ten(23)), [])
+  assert.deepEqual(await posted(ten(25)), ['Plan 1'])
+  assert.deepEqual(await posted([], null), [])
+  assert.deepEqual(await posted([], [{ title: '' }]), [])
+})
 test('release notes are a draft, grouped, without mentions from titles', async () => {
   const pull = (number, title, label, merged) => ({ number, title, labels: label ? [{ name: label }] : [], merged_at: merged, user: user('ann') })
   const h = hub({ releases: [{ tag_name: 'v0.1.0', published_at: ago(100) }], pulls: [pull(1, 'Old', 'bug', ago(200)), pull(2, 'Fix @team crash', 'bug', ago(5)), pull(3, 'Rejected', '', null)] })

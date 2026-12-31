@@ -15,6 +15,7 @@ One bot for all UniqueOSS projects. It runs on GitHub Actions, so there is no se
 | Checks fail on a pull request | One comment names the failed step and tests. It is updated when the checks run again |
 | A contributor's pull request is merged | Thanks, and a link to a free `good first issue` |
 | A contributor has waited 2 days for an answer | The `needs reply` label. It is removed after a maintainer answers |
+| A project has `.github/planned-issues.json` | One issue from that list every 2 hours, 10 a day at most, until all are posted |
 | Every Monday | A summary in a private repository |
 
 It never removes an assignee because of inactivity.
@@ -25,7 +26,7 @@ Issues and comments are handled right away. New and merged pull requests are che
 
 In a project, open **Actions, UniqueOSS bot, Run workflow** and choose a task.
 
-- `post-issues` posts one issue from the title and text you enter. Without a title it posts up to 5 from `.github/planned-issues.json`, a list of objects with `title`, `body` and `labels`. Titles that already exist are skipped.
+- `post-issues` posts one issue from the title and text you enter. Without a title it posts up to 5 from `.github/planned-issues.json`, a list of objects with `title`, `body` and `labels`. Issues that already exist are skipped. The hourly run also works through this list by itself, slowly, so that nobody gets a flood of notifications. Remove the file to stop it.
 - `release-notes` saves a draft release from the pull requests merged since the last release. Review it before you publish it.
 - `check-now` runs the hourly check of pull requests and slow replies now.
 
