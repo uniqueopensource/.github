@@ -17,7 +17,7 @@ Contributors are everyone with a commit on the default branch plus every author
 of a merged pull request, so a new person shows up right after the merge, even
 while the contributors API is still catching up. Bots are left out.
 
-Usage: update.py [--readme README.md] [--assets DIR] [--org NAME] [--extra LOGIN ...]
+Usage: update.py [--readme README.md] [--assets DIR] [--org NAME] [--extra LOGIN ...] [--skip LOGIN ...]
 
 Environment: GITHUB_REPOSITORY (owner/name), and GITHUB_TOKEN or GH_TOKEN.
 """
@@ -200,6 +200,7 @@ def main():
     parser.add_argument("--assets", default=".github/contributors", help="folder for the pictures")
     parser.add_argument("--org", help="collect from every public repository of this organization")
     parser.add_argument("--extra", nargs="*", default=[], help="logins to make sure are listed")
+    parser.add_argument("--skip", nargs="*", default=[], help="logins to leave out")
     args = parser.parse_args()
 
     repo = os.environ.get("GITHUB_REPOSITORY")
@@ -213,6 +214,8 @@ def main():
     # outage never removes people.
     repos = public_repos(args.org) if args.org else [repo]
     people = collect(repos, args.extra, args.org or repo.split("/")[0])
+    skip = {login.lower() for login in args.skip}
+    people = [p for p in people if p["login"].lower() not in skip]
     if not people:
         sys.exit("GitHub returned no contributors")
     pictures = {f"{p['login'].lower()}.svg": avatar_svg(p) for p in people}

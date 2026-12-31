@@ -26,7 +26,7 @@ jobs:
       - name: Rebuild the list
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python3 -I contributors/update.py --org uniqueopensource --readme profile/README.md --assets profile/assets/contributors
+        run: python3 -I contributors/update.py --org uniqueopensource --readme profile/README.md --assets profile/assets/contributors --skip claude
       - name: Commit if the list changed
         run: |
           git add -A -- profile/README.md profile/assets/contributors
