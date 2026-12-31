@@ -1,0 +1,45 @@
+name: Project contributors
+# Shared by the projects. Shows a project's own contributors at the end of its
+# README, after every push to its main branch, which includes every merge.
+on:
+  workflow_call:
+permissions: {}
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: read
+    env:
+      BRANCH: ${{ github.event.repository.default_branch }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          repository: uniqueopensource/.github
+          ref: main
+          path: .uniqueoss-shared
+          persist-credentials: false
+      - name: Rebuild the list
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 -I .uniqueoss-shared/contributors/update.py
+      - name: Commit if the list changed
+        run: |
+          git add -A -f -- README.md .github/contributors
+          if git diff --cached --quiet; then
+            echo "The list is already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git commit -m "docs: update README contributors"
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:$BRANCH"; then exit 0; fi
+            git pull --rebase origin "$BRANCH"
+          done
+          echo "Could not push the update." >&2
+          exit 1
