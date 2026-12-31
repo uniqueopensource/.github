@@ -1,0 +1,45 @@
+name: Organization contributors
+# Collects the contributors of every public project once an hour and shows them
+# at the end of profile/README.md. A merge in another project cannot start this
+# without a token that can write here, so it looks by itself instead.
+on:
+  schedule:
+    - cron: '17 * * * *'
+  push:
+    branches: [main]
+    paths: ['contributors/**', '.github/workflows/contributors-org.yml']
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: org-contributors
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      BRANCH: main
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - name: Rebuild the list
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 -I contributors/update.py --org uniqueopensource --readme profile/README.md --assets profile/assets/contributors
+      - name: Commit if the list changed
+        run: |
+          git add -A -- profile/README.md profile/assets/contributors
+          if git diff --cached --quiet; then
+            echo "The list is already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git commit -m "docs: update README contributors"
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:$BRANCH"; then exit 0; fi
+            git pull --rebase origin "$BRANCH"
+          done
+          echo "Could not push the update." >&2
+          exit 1
