@@ -18,7 +18,7 @@ One bot for all UniqueOSS projects. It runs on GitHub Actions, so there is no se
 | Someone adds commits to an open pull request from their fork, in any public repository | A message in Discord, after the checks finish. Discord does not show these by itself |
 | A contributor's pull request is merged | Thanks, and a link to a free `good first issue` |
 | A contributor has waited 2 days for an answer | The `needs reply` label. It is removed after a maintainer answers |
-| A project has `.github/planned-issues.json` | One issue from that list about every 4 hours, 5 a day at most, until all are posted |
+| A project has `.github/planned-issues.json` | One issue from that list about every 6 hours, 4 a day at most, until all are posted |
 | Every Monday | A summary in a private repository |
 
 It never removes an assignee because of inactivity.
@@ -30,8 +30,8 @@ Issues and comments are handled right away. New and merged pull requests are che
 In a project, open **Actions, UniqueOSS bot, Run workflow** and choose a task.
 
 - `post-issues` posts one issue from the title and text you enter. Without a title it posts up to 5 from `.github/planned-issues.json`, a list of objects with `title`, `body` and `labels`. Issues that already exist are skipped. The hourly run also works through this list by itself, slowly, so that nobody gets a flood of notifications. Remove the file to stop it.
-- Projects in `bot/slow-plan.json` share one timer. The workflow **Slow plan** posts one issue every few minutes given there, always in the project that waited longest, and stops at the given time. The hourly job does not post planned issues for them.
-- `post-plan` posts the whole list, 5 issues an hour and evenly spaced, for up to 20 hours. To stop it, cancel the run or remove the file. `per-day` sets a daily limit for it. Without it there is none.
+- Projects in `bot/slow-plan.json` share one timer. The workflow **Slow plan** posts one issue every few minutes given there, always in the project that waited longest, and stops at the given time. Each project gets 4 in 24 hours at most. The hourly job does not post planned issues for them.
+- `post-plan` works through the list, but never posts more than 4 issues in 24 hours. `per-day` can lower that limit, not raise it. To stop it, cancel the run or remove the file.
 - `release-notes` saves a draft release from the pull requests merged since the last release. Review it before you publish it.
 - `check-now` runs the hourly check of pull requests and slow replies now.
 

@@ -1,10 +1,10 @@
 name: Post planned issues
-# Posts .github/planned-issues.json of the calling project, 5 issues an hour.
+# Posts .github/planned-issues.json of the calling project, 4 issues in 24 hours at most.
 on:
   workflow_call:
     inputs:
       per-day:
-        description: At most this many in 24 hours. 0 means no limit.
+        description: At most this many in 24 hours. The bot never posts more than 4.
         type: number
         default: 0
     secrets:

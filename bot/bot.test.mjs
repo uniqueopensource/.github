@@ -308,10 +308,10 @@ test('the hourly run posts one planned issue, then waits', async () => {
   assert.deepEqual(await posted([botIssue(8, { title: 'Plan 1' })]), ['Plan 2'])
   assert.deepEqual(await posted([botIssue(8, { title: 'A better title', body: 'One\r\n', state: 'closed' })]), ['Plan 2'])
   assert.deepEqual(await posted([botIssue(20, { title: 'Plan 1' }), botIssue(9, { title: 'Plan 2' })]), [])
-  assert.deepEqual(await posted([botIssue(3, { title: 'Plan 1' })]), [])
-  const five = (oldest) => Array.from({ length: 5 }, (_, n) => botIssue(n ? 4 * n : oldest, { title: 'Other ' + n }))
-  assert.deepEqual(await posted(five(23)), [])
-  assert.deepEqual(await posted(five(25)), ['Plan 1'])
+  assert.deepEqual(await posted([botIssue(5, { title: 'Plan 1' })]), [])
+  const four = (oldest) => Array.from({ length: 4 }, (_, n) => botIssue(n ? 6 * n : oldest, { title: 'Other ' + n }))
+  assert.deepEqual(await posted(four(23)), [])
+  assert.deepEqual(await posted(four(25)), ['Plan 1'])
   assert.deepEqual(await posted([], null), [])
   assert.deepEqual(await posted([], [{ title: '' }]), [])
 })
@@ -330,11 +330,14 @@ test('post-plan spreads issues over the hour and stops at the end of the list', 
 })
 test('a daily limit stops planned issues until the oldest one is a day old', async () => {
   const contents = [{ title: 'New', body: 'New text' }]
-  const day = (oldest) => Array.from({ length: 30 }, (_, n) => issue(n + 1, { title: 'Old ' + n, user: user('uniqueoss[bot]', 'Bot'), created_at: ago(n ? 1 + n / 2 : oldest) }))
+  const day = (oldest) => Array.from({ length: 4 }, (_, n) => issue(n + 1, { title: 'Old ' + n, user: user('uniqueoss[bot]', 'Bot'), created_at: ago(n || oldest) }))
   const run = async (issues, perDay, plan = contents) => { const h = hub({ issues, contents: plan }); const ready = await h.bot.planReady(perDay); await h.bot.postHour(1, perDay); return [ready, h.calls.filter((c) => c[1].endsWith('/issues')).length] }
+  assert.deepEqual(await run(day(23), 4), [false, 0])
+  assert.deepEqual(await run(day(25), 4), [true, 1])
+  // Asking for more, or for no limit, still means four. Asking for fewer works.
   assert.deepEqual(await run(day(23), 30), [false, 0])
-  assert.deepEqual(await run(day(25), 30), [true, 1])
-  assert.deepEqual(await run(day(23), 0), [true, 1])
+  assert.deepEqual(await run(day(23), 0), [false, 0])
+  assert.deepEqual(await run(day(25), 3), [false, 0])
   assert.deepEqual(await run([], 30, null), [false, 0])
 })
 test('release notes are a draft, grouped, without mentions from titles', async () => {
@@ -356,9 +359,9 @@ test('the weekly summary refuses a public repository', async () => {
   await assert.rejects(weekly({ api: hub({ isPrivate: false }).api, target: 'o/pub', repos: [], now: () => NOW }), /must be private/)
 })
 test('the slow plan takes turns, stops in time and ends when GitHub refuses', async () => {
-  const run = async ({ until, turns = 5, refuse, broken }) => {
+  const run = async ({ until, turns = 5, refuse, broken, a = ['A1', 'A2', 'A3'] }) => {
     let time = NOW
-    const posted = [], store = { 'o/a': [], 'o/b': [] }, plan = { 'o/a': ['A1', 'A2', 'A3'], 'o/b': ['B1'] }
+    const posted = [], store = { 'o/a': [], 'o/b': [] }, plan = { 'o/a': a, 'o/b': ['B1'] }
     const repoOf = (p) => p.split('/').slice(2, 4).join('/')
     const api = {
       get: async (p) => { if (broken === repoOf(p)) throw new Error('down'); return { content: Buffer.from(JSON.stringify(plan[repoOf(p)].map((t) => ({ title: t, body: 'Text ' + t })))).toString('base64') } },
@@ -373,6 +376,10 @@ test('the slow plan takes turns, stops in time and ends when GitHub refuses', as
   assert.deepEqual(await run({ until: -1 }), ['', ''])
   assert.deepEqual(await run({ until: 1000, refuse: true }), ['', 'no'])
   assert.deepEqual(await run({ until: 1000, broken: 'o/a' }), ['B1', ''])
+  // Four a day for each project: the fifth waits until the first one is a day old, and the run goes on meanwhile.
+  const a = ['A1', 'A2', 'A3', 'A4', 'A5']
+  assert.deepEqual(await run({ until: 1e4, turns: 72, a }), ['A1 B1 A2 A3 A4', ''])
+  assert.deepEqual(await run({ until: 1e4, turns: 73, a }), ['A1 B1 A2 A3 A4 A5', ''])
 })
 test('the hourly run leaves projects of the slow plan alone', async () => {
   const h = hub({ issues: [], contents: [{ title: 'Plan 1', body: 'One' }] })

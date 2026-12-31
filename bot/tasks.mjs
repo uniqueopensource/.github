@@ -5,8 +5,8 @@ const COLORS = { ci: '1d76db', testing: '0e8a16', dependencies: '0366d6', docume
 const WAIT = 48 * 3600e3
 const MAX_TAKEN = 2
 const RECENT = 7 * 864e5
-const PLAN_GAP = 3.75 * 3600e3 // planned issues are about four hours apart
-const PLAN_DAY = 5 // and at most this many in 24 hours
+const PLAN_GAP = 5.75 * 3600e3 // planned issues are about six hours apart
+const PLAN_DAY = 4 // and each project gets at most this many in 24 hours, however they are posted
 const names = (item) => (item.labels ?? []).map((l) => l.name)
 
 const sleep = (ms) => new Promise((done) => setTimeout(done, ms))
@@ -226,13 +226,14 @@ export function bot({ api, actions = api, repo, now = Date.now, wait = sleep, lo
     const planned = readPlan(file)
     const issues = await api.all(`${base}/issues?state=all`, 50)
     const ages = issues.filter((i) => i.user?.type === 'Bot' && !i.pull_request).map((i) => now() - Date.parse(i.created_at))
-    if (ages.some((a) => a < PLAN_GAP) || ages.filter((a) => a < 864e5).length >= PLAN_DAY) return
+    if (ages.some((a) => a < PLAN_GAP) || dayIsFull(issues)) return
     const next = planned.find((p) => !isPosted(p, issues))
     if (next) await postOne(next)
   }
 
-  /** Whether the bot already opened as many issues in the last 24 hours as it may. No number means no limit. */
-  const dayIsFull = (issues, perDay) => perDay > 0 && issues.filter((i) => i.user?.type === 'Bot' && !i.pull_request && now() - Date.parse(i.created_at) < 864e5).length >= perDay
+  /** Whether the bot already opened as many issues in the last 24 hours as it may. A project can ask for fewer than PLAN_DAY, not for more. */
+  const dayLimit = (perDay) => (perDay > 0 ? Math.min(perDay, PLAN_DAY) : PLAN_DAY)
+  const dayIsFull = (issues, perDay) => issues.filter((i) => i.user?.type === 'Bot' && !i.pull_request && now() - Date.parse(i.created_at) < 864e5).length >= dayLimit(perDay)
 
   /** Whether there is a planned issue that may be posted now. */
   async function planReady(perDay = 0) {
@@ -251,7 +252,7 @@ export function bot({ api, actions = api, repo, now = Date.now, wait = sleep, lo
       const issues = await api.all(`${base}/issues?state=all`, 50)
       const [next, ...more] = planned.filter((p) => !isPosted(p, issues))
       if (!next) return log('Every planned issue is posted.')
-      if (dayIsFull(issues, perDay)) return log(`${perDay} issues in 24 hours is the limit. The next run goes on.`)
+      if (dayIsFull(issues, perDay)) return log(`${dayLimit(perDay)} issues in 24 hours is the limit. The next run goes on.`)
       await postOne(next)
       if (more.length) await wait(3600e3 / perHour)
     }
@@ -308,13 +309,13 @@ export function bot({ api, actions = api, repo, now = Date.now, wait = sleep, lo
     if (name === 'workflow_dispatch' && inputs.task === 'check-now') return hourly()
     log('Nothing to do for this event.')
   }
-  /** The planned issues that are not posted yet, and when the bot opened its last issue. */
+  /** The planned issues that are not posted yet, whether today's limit is reached, and when the bot opened its last issue. */
   async function planned() {
     const file = await planFile()
-    if (!file) return { left: [], last: 0 }
+    if (!file) return { left: [], full: false, last: 0 }
     const issues = await api.all(`${base}/issues?state=all`, 50)
     const mine = issues.filter((i) => i.user?.type === 'Bot' && !i.pull_request).map((i) => Date.parse(i.created_at))
-    return { left: readPlan(file).filter((p) => !isPosted(p, issues)), last: Math.max(0, ...mine) }
+    return { left: readPlan(file).filter((p) => !isPosted(p, issues)), full: dayIsFull(issues), last: Math.max(0, ...mine) }
   }
   return { handle, summary, draftRelease, planReady, postHour, planned, postOne }
 }
@@ -330,8 +331,10 @@ export async function postSlowly({ api, actions = api, repos, until, minutes, tu
       // One project that cannot be read must not stop the others.
       try { waiting.push({ b, ...(await b.planned()) }) } catch (e) { log(`${repo} was left out: ${e.message}`) }
     }
-    const [next] = waiting.filter((w) => w.left.length).sort((a, b) => a.last - b.last)
-    if (!next && waiting.length === repos.length) return log('Every planned issue is posted.')
+    const open = waiting.filter((w) => w.left.length)
+    if (!open.length && waiting.length === repos.length) return log('Every planned issue is posted.')
+    // A project that reached its daily limit sits out. If all did, this turn only waits.
+    const [next] = open.filter((w) => !w.full).sort((a, b) => a.last - b.last)
     // If GitHub refuses an issue, this error ends the run, and nothing more is posted.
     if (next) await next.b.postOne(next.left[0])
     await wait(minutes * 60e3)
