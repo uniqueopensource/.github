@@ -233,7 +233,7 @@ Also available as actions: [CTP](https://github.com/marketplace/actions/ctp-cont
 </p>
 
 <!-- CONTRIBUTORS:START -->
-<h2>Contributors <a href="https://github.com/orgs/uniqueopensource/repositories"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/contributors/count.svg" alt="30" height="20" align="top"/></a></h2>
+<h2>Contributors <a href="https://github.com/orgs/uniqueopensource/repositories"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/contributors/count.svg" alt="31" height="20" align="top"/></a></h2>
 <p>Thank you to everyone who has contributed to a UniqueOSS project.</p>
 <p>
   <a href="https://github.com/KPhanindraReddy" title="KPhanindraReddy"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/contributors/kphanindrareddy.svg" width="40" height="40" alt="KPhanindraReddy"/></a>
@@ -265,6 +265,7 @@ Also available as actions: [CTP](https://github.com/marketplace/actions/ctp-cont
   <a href="https://github.com/Lazorisnotgood" title="Lazorisnotgood"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/contributors/lazorisnotgood.svg" width="40" height="40" alt="Lazorisnotgood"/></a>
   <a href="https://github.com/PhysBY" title="PhysBY"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/contributors/physby.svg" width="40" height="40" alt="PhysBY"/></a>
   <a href="https://github.com/shmuelhizmi" title="shmuelhizmi"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/contributors/shmuelhizmi.svg" width="40" height="40" alt="shmuelhizmi"/></a>
+  <a href="https://github.com/Viraj-Anand" title="Viraj-Anand"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/contributors/viraj-anand.svg" width="40" height="40" alt="Viraj-Anand"/></a>
   <a href="https://github.com/vurhdn" title="vurhdn"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/contributors/vurhdn.svg" width="40" height="40" alt="vurhdn"/></a>
 </p>
 <!-- CONTRIBUTORS:END -->
