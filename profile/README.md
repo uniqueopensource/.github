@@ -43,17 +43,15 @@
 
 ## AI tools
 
-| Project | What it does |
-| --- | --- |
-| [**Need**](https://github.com/uniqueopensource/need) | Send messages, take payments or call AI through one API. |
-| [**CTP**](https://github.com/uniqueopensource/CTP) | Mask private values before you send code or logs to AI. |
-| [**DiffReceipt**](https://github.com/uniqueopensource/DiffReceipt) | Turn a coding agent's Git diff into a review pack. |
-| [**Keel**](https://github.com/uniqueopensource/Keel) | Keep project specs and memory in one place for people and AI. |
-| [**ING**](https://github.com/uniqueopensource/ING) | See which requirements a code change affects. |
-| [**OAAP**](https://github.com/uniqueopensource/OAAP) | Set agent permissions and approvals. Development preview. |
-| [**PromptSentinel**](https://github.com/uniqueopensource/PromptSentinel) | Find hidden instructions in GitHub issues and comments. |
-| [**UniqueChat**](https://github.com/uniqueopensource/uniquechat) | Download a model once, then chat with it offline. |
-| [**Vey**](https://github.com/uniqueopensource/Vey) | Browse on Windows with separate tabs for AI. |
+[**Need**](https://github.com/uniqueopensource/need) · Send messages, take payments or call AI through one API.<br>
+[**CTP**](https://github.com/uniqueopensource/CTP) · Mask private values before you send code or logs to AI.<br>
+[**DiffReceipt**](https://github.com/uniqueopensource/DiffReceipt) · Turn a coding agent's Git diff into a review pack.<br>
+[**Keel**](https://github.com/uniqueopensource/Keel) · Keep project specs and memory in one place for people and AI.<br>
+[**ING**](https://github.com/uniqueopensource/ING) · See which requirements a code change affects.<br>
+[**OAAP**](https://github.com/uniqueopensource/OAAP) · Set agent permissions and approvals. Development preview.<br>
+[**PromptSentinel**](https://github.com/uniqueopensource/PromptSentinel) · Find hidden instructions in GitHub issues and comments.<br>
+[**UniqueChat**](https://github.com/uniqueopensource/uniquechat) · Download a model once, then chat with it offline.<br>
+[**Vey**](https://github.com/uniqueopensource/Vey) · Browse on Windows with separate tabs for AI.
 
 ## Python and notebooks
 
