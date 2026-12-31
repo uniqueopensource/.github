@@ -5,8 +5,8 @@ const COLORS = { ci: '1d76db', testing: '0e8a16', dependencies: '0366d6', docume
 const WAIT = 48 * 3600e3
 const MAX_TAKEN = 2
 const RECENT = 7 * 864e5
-const PLAN_GAP = 1.75 * 3600e3 // planned issues are about two hours apart
-const PLAN_DAY = 10 // and at most this many in 24 hours
+const PLAN_GAP = 3.75 * 3600e3 // planned issues are about four hours apart
+const PLAN_DAY = 5 // and at most this many in 24 hours
 const names = (item) => (item.labels ?? []).map((l) => l.name)
 
 const sleep = (ms) => new Promise((done) => setTimeout(done, ms))
