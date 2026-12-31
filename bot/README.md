@@ -15,7 +15,7 @@ One bot for all UniqueOSS projects. It runs on GitHub Actions, so there is no se
 | Checks fail on a pull request | One comment names the failed step and tests. It is updated when the checks run again |
 | A contributor's pull request is merged | Thanks, and a link to a free `good first issue` |
 | A contributor has waited 2 days for an answer | The `needs reply` label. It is removed after a maintainer answers |
-| A project has `.github/planned-issues.json` | One issue from that list every 8 hours, three a day at most, until all are posted |
+| A project has `.github/planned-issues.json` | One issue from that list every 2 hours, 10 a day at most, until all are posted |
 | Every Monday | A summary in a private repository |
 
 It never removes an assignee because of inactivity.

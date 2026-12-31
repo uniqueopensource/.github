@@ -5,7 +5,8 @@ const COLORS = { ci: '1d76db', testing: '0e8a16', dependencies: '0366d6', docume
 const WAIT = 48 * 3600e3
 const MAX_TAKEN = 2
 const RECENT = 7 * 864e5
-const PLAN_GAP = 7.5 * 3600e3 // at most three planned issues a day
+const PLAN_GAP = 1.75 * 3600e3 // planned issues are about two hours apart
+const PLAN_DAY = 10 // and at most this many in 24 hours
 const names = (item) => (item.labels ?? []).map((l) => l.name)
 
 export function bot({ api, actions = api, repo, now = Date.now, log = console.log, testCommand = '' }) {
@@ -187,13 +188,14 @@ export function bot({ api, actions = api, repo, now = Date.now, log = console.lo
     log(`Posted #${issue.number}`)
   }
 
-  /** Posts one planned issue, but never two within a few hours. */
+  /** Posts one planned issue, but never two close together. */
   async function nextPlanned() {
     const file = await planFile()
     if (!file) return
     const planned = readPlan(file)
     const issues = await api.all(`${base}/issues?state=all`, 50)
-    if (issues.some((i) => i.user?.type === 'Bot' && !i.pull_request && now() - Date.parse(i.created_at) < PLAN_GAP)) return
+    const ages = issues.filter((i) => i.user?.type === 'Bot' && !i.pull_request).map((i) => now() - Date.parse(i.created_at))
+    if (ages.some((a) => a < PLAN_GAP) || ages.filter((a) => a < 864e5).length >= PLAN_DAY) return
     const next = planned.find((p) => !isPosted(p, issues))
     if (next) await postOne(next)
   }
