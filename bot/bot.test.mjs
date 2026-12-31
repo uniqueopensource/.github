@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { bot, weekly } from './tasks.mjs'
 import * as lib from './lib.mjs'
+import { discord } from './discord.mjs'
 
 const NOW = Date.parse('2027-01-10T00:00:00Z')
 const ago = (h) => new Date(NOW - h * 3600e3).toISOString()
@@ -199,6 +200,49 @@ test('a later pass updates the old comment, and stale commits are ignored', asyn
   const other = hub({ pulls: [{ number: 9, head: { sha: 'newer' } }] })
   await other.bot.handle('workflow_run', { workflow_run: run })
   assert.equal(other.calls.length, 0)
+})
+// Pushes to a pull request from someone's fork, as the checks start.
+async function push({ runs = [], commits = ['a1', 'b2'], notify, ...o } = {}) {
+  const fork = { full_name: 'ann/r', owner: { login: 'ann' } }
+  const now = { id: 9, workflow_id: 8, event: 'pull_request', head_sha: 'b2', head_branch: 'fix', head_repository: fork, created_at: ago(1), actor: { login: 'ann' }, ...o }
+  const sent = [], logs = []
+  const h = hub({ pulls: [{ number: 5, title: 'Fix @everyone [x](y)', created_at: ago(3), user: user('ann'), head: { sha: 'b2' } }] })
+  const all = h.api.all, get = h.api.get
+  h.api.all = async (p) => (/\/pulls\/5\/commits/.test(p) ? commits.map((sha) => ({ sha, commit: { message: `Do ${sha} @here\n\nmore` } })) : all(p))
+  h.api.get = async (p) => (/\/actions\/workflows\/8\/runs/.test(p) ? { workflow_runs: runs.map((r) => ({ head_repository: fork, ...r })) } : get(p))
+  await bot({ api: h.api, repo: 'o/r', now: () => NOW, log: (t) => logs.push(t), notify: notify === undefined ? async (m) => sent.push(m) : notify })
+    .handle('workflow_run', { action: 'requested', workflow_run: now })
+  return { sent, logs, calls: h.calls }
+}
+test('commits added to an open pull request are sent to Discord once', async () => {
+  const first = { id: 1, head_sha: 'a1' }
+  const { sent, calls } = await push({ runs: [first, { id: 9, head_sha: 'b2' }, { id: 7, head_sha: 'zz', head_repository: { full_name: 'other/r' } }] })
+  assert.equal(sent.length, 1)
+  assert.equal(calls.length, 0)
+  assert.equal(sent[0].author.name, 'ann added 1 commit')
+  assert.equal(sent[0].url, 'https://github.com/o/r/pull/5')
+  assert.match(sent[0].description, /Do b2/)
+  assert.doesNotMatch(sent[0].title + sent[0].description, /@everyone|@here|more|Do a1/)
+  assert.match((await push({ runs: [{ id: 1, head_sha: 'gone' }] })).sent[0].author.name, /updated the commits/)
+})
+test('opening, reopening and pushes inside the repository send nothing', async () => {
+  assert.equal((await push({ created_at: ago(3) })).sent.length, 0)
+  assert.equal((await push({ runs: [{ id: 1, head_sha: 'b2' }] })).sent.length, 0)
+  assert.equal((await push({ head_repository: { full_name: 'o/r', owner: { login: 'o' } } })).sent.length, 0)
+  assert.equal((await push({ event: 'push' })).sent.length, 0)
+})
+test('a Discord problem never stops the bot or shows the address', async () => {
+  assert.deepEqual((await push({ notify: null })).logs, ['Discord is not set up.'])
+  assert.match((await push({ notify: async () => { throw new Error('Discord returned 500') } })).logs[0], /not sent: Discord returned 500/)
+  const seen = []
+  const url = 'https://discord.com/api/webhooks/123/top-secret'
+  await discord(url + '/github', async (u, o) => (seen.push(u, JSON.parse(o.body)), { ok: true }))({ title: 'x' })
+  assert.equal(seen[0], url)
+  assert.deepEqual(seen[1].allowed_mentions, { parse: [] })
+  assert.equal(discord(''), null)
+  for (const bad of ['https://evil.example/api/webhooks/1/top-secret', 'http://discord.com/api/webhooks/1/top-secret'])
+    assert.throws(() => discord(bad), (e) => !e.message.includes('top-secret'))
+  await assert.rejects(discord(url, async () => { throw new Error('failed ' + url) })({}), (e) => !e.message.includes('top-secret'))
 })
 test('needs reply follows the last person who wrote', async () => {
   const mk = (n, o) => issue(n, { user: user('new'), created_at: ago(100), comments: 1, ...o })
