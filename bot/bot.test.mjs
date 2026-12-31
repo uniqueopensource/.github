@@ -188,6 +188,19 @@ test('the hourly run posts one planned issue, then waits', async () => {
   assert.deepEqual(await posted([], null), [])
   assert.deepEqual(await posted([], [{ title: '' }]), [])
 })
+test('post-plan spreads issues over the hour and stops at the end of the list', async () => {
+  const run = async (contents, perHour) => {
+    const issues = [], waits = [], h = hub({ issues, contents })
+    const post = h.api.post
+    h.api.post = async (p, b) => { if (p.endsWith('/issues')) issues.push(issue(issues.length + 1, { title: b.title, body: b.body })); return post(p, b) }
+    await bot({ api: h.api, repo: 'o/r', now: () => NOW, log() {}, wait: async (ms) => waits.push(ms / 60e3) }).postHour(perHour)
+    return [issues.map((i) => i.title), waits]
+  }
+  const plan = (n) => Array.from({ length: n }, (_, i) => ({ title: 'Plan ' + i, body: 'Text ' + i }))
+  assert.deepEqual(await run(plan(7), 5), [['Plan 0', 'Plan 1', 'Plan 2', 'Plan 3', 'Plan 4'], [12, 12, 12, 12, 12]])
+  assert.deepEqual(await run(plan(2), 5), [['Plan 0', 'Plan 1'], [12]])
+  assert.deepEqual(await run(undefined, 5), [[], []])
+})
 test('release notes are a draft, grouped, without mentions from titles', async () => {
   const pull = (number, title, label, merged) => ({ number, title, labels: label ? [{ name: label }] : [], merged_at: merged, user: user('ann') })
   const h = hub({ releases: [{ tag_name: 'v0.1.0', published_at: ago(100) }], pulls: [pull(1, 'Old', 'bug', ago(200)), pull(2, 'Fix @team crash', 'bug', ago(5)), pull(3, 'Rejected', '', null)] })

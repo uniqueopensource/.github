@@ -9,7 +9,9 @@ const PLAN_GAP = 1.75 * 3600e3 // planned issues are about two hours apart
 const PLAN_DAY = 10 // and at most this many in 24 hours
 const names = (item) => (item.labels ?? []).map((l) => l.name)
 
-export function bot({ api, actions = api, repo, now = Date.now, log = console.log, testCommand = '' }) {
+const sleep = (ms) => new Promise((done) => setTimeout(done, ms))
+
+export function bot({ api, actions = api, repo, now = Date.now, wait = sleep, log = console.log, testCommand = '' }) {
   const base = `/repos/${repo}`
   const roles = new Map()
   async function maintainer(user) {
@@ -200,6 +202,20 @@ export function bot({ api, actions = api, repo, now = Date.now, log = console.lo
     if (next) await postOne(next)
   }
 
+  /** Posts planned issues evenly over one hour. The list is read again each time, so removing the file stops it. */
+  async function postHour(perHour) {
+    for (let n = 0; n < perHour; n++) {
+      const file = await planFile()
+      if (!file) return log('There is no list of planned issues.')
+      const planned = readPlan(file)
+      const issues = await api.all(`${base}/issues?state=all`, 50)
+      const [next, ...more] = planned.filter((p) => !isPosted(p, issues))
+      if (!next) return log('Every planned issue is posted.')
+      await postOne(next)
+      if (more.length) await wait(3600e3 / perHour)
+    }
+  }
+
   async function postIssues({ title, body, count }) {
     let planned
     if (title?.trim()) planned = [{ title: title.trim(), body: body ?? '', labels: ['help wanted'] }]
@@ -251,7 +267,7 @@ export function bot({ api, actions = api, repo, now = Date.now, log = console.lo
     if (name === 'workflow_dispatch' && inputs.task === 'check-now') return hourly()
     log('Nothing to do for this event.')
   }
-  return { handle, summary, draftRelease }
+  return { handle, summary, draftRelease, postHour }
 }
 
 export async function weekly({ api, target, repos, now = Date.now, log = console.log }) {
