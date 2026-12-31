@@ -6,6 +6,11 @@ export function command(text) {
   const m = String(text ?? '').trim().match(/^\/(take|drop)\s*$/i)
   return m ? m[1].toLowerCase() : null
 }
+/** Reads `/assign @name` and `/unassign @name`. The whole comment has to be the command. */
+export function assignment(text) {
+  const m = String(text ?? '').trim().match(/^\/(assign|unassign)\s+@([a-z\d](?:[a-z\d-]{0,38}))$/i)
+  return m ? { action: m[1].toLowerCase(), login: m[2] } : null
+}
 
 const STOP = new Set('a an and are as at be by for from in into is it its of on or not no that the this to when with add support use fix bug error issue does do can'.split(' '))
 export function words(text) {
