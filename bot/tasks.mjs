@@ -5,13 +5,14 @@ const COLORS = { ci: '1d76db', testing: '0e8a16', dependencies: '0366d6', docume
 const WAIT = 48 * 3600e3
 const MAX_TAKEN = 2
 const RECENT = 7 * 864e5
+const OPENING = 60e3 // checks that start this soon belong to opening the pull request
 const PLAN_GAP = 1.75 * 3600e3 // planned issues are about two hours apart
 const PLAN_DAY = 10 // and at most this many in 24 hours
 const names = (item) => (item.labels ?? []).map((l) => l.name)
 
 const sleep = (ms) => new Promise((done) => setTimeout(done, ms))
 
-export function bot({ api, actions = api, repo, now = Date.now, wait = sleep, log = console.log, testCommand = '' }) {
+export function bot({ api, actions = api, repo, now = Date.now, wait = sleep, log = console.log, testCommand = '', notify = null }) {
   const base = `/repos/${repo}`
   const roles = new Map()
   async function maintainer(user) {
@@ -153,6 +154,41 @@ export function bot({ api, actions = api, repo, now = Date.now, wait = sleep, lo
   async function scheduled() {
     try { await nextPlanned() } catch (e) { log('Planned issue not posted: ' + e.message) }
     await hourly()
+  }
+
+  // Discord shows new pull requests by itself, but not commits added to one later.
+  // Every push starts the checks, so the start of the checks announces it. This
+  // is an extra: whatever goes wrong here is logged and nothing else is affected.
+  async function commitsPushed(run) {
+    if (!notify) return log('Discord is not set up.')
+    try { await announce(run) } catch (e) { log('Discord message not sent: ' + e.message) }
+  }
+  async function announce(run) {
+    const from = run.head_repository?.full_name
+    // A push inside this repository is already announced by the webhook.
+    if (run.event !== 'pull_request' || !from || from === repo) return
+    const head = encodeURIComponent(`${run.head_repository.owner.login}:${run.head_branch}`)
+    const [pr] = await api.get(`${base}/pulls?state=open&head=${head}`)
+    if (!pr || pr.user.type === 'Bot') return
+    const { workflow_runs: runs } = await actions.get(`${base}/actions/workflows/${run.workflow_id}/runs?event=pull_request&branch=${encodeURIComponent(run.head_branch)}&per_page=100`)
+    const before = runs.filter((r) => r.id < run.id && r.head_repository?.full_name === from).sort((a, b) => b.id - a.id)
+    if (before.some((r) => r.head_sha === run.head_sha)) return // reopened, nothing new
+    if (Date.parse(run.created_at) - Date.parse(pr.created_at) < OPENING) return // the pull request itself
+    const commits = await api.all(`${base}/pulls/${pr.number}/commits`, 3)
+    const end = commits.findIndex((c) => c.sha === run.head_sha)
+    const start = before.length ? commits.findIndex((c) => c.sha === before[0].head_sha) : -1
+    const added = end >= 0 && start >= 0 && start < end ? commits.slice(start + 1, end + 1) : []
+    const who = run.actor?.login ?? pr.user.login
+    const what = added.length ? `added ${added.length} commit${added.length === 1 ? '' : 's'}` : 'updated the commits'
+    const lines = added.slice(-5).map((c) => `[\`${c.sha.slice(0, 7)}\`](https://github.com/${repo}/pull/${pr.number}/commits/${c.sha}) ${lib.plain(c.commit.message.split('\n')[0])}`)
+    if (added.length > 5) lines.unshift(`${added.length - 5} earlier, then:`)
+    await notify({
+      author: { name: `${who} ${what}`, url: `https://github.com/${encodeURIComponent(who)}`, ...(run.actor?.avatar_url ? { icon_url: run.actor.avatar_url } : {}) },
+      title: `${repo.split('/')[1]} #${pr.number}: ${lib.plain(pr.title)}`.slice(0, 250),
+      url: `https://github.com/${repo}/pull/${pr.number}`,
+      description: lines.join('\n').slice(0, 4000),
+      color: 0x1f6feb,
+    })
   }
 
   async function checksFinished(run) {
@@ -301,7 +337,7 @@ export function bot({ api, actions = api, repo, now = Date.now, wait = sleep, lo
   async function handle(name, event, inputs = {}) {
     if (name === 'issues' && event.action === 'opened') return issueOpened(event.issue)
     if (name === 'issue_comment' && event.action === 'created') return commented(event.issue, event.comment)
-    if (name === 'workflow_run') return checksFinished(event.workflow_run)
+    if (name === 'workflow_run') return event.action === 'requested' ? commitsPushed(event.workflow_run) : checksFinished(event.workflow_run)
     if (name === 'schedule') return scheduled()
     if (name === 'workflow_dispatch' && inputs.task === 'post-issues') return postIssues(inputs)
     if (name === 'workflow_dispatch' && inputs.task === 'check-now') return hourly()
