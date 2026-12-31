@@ -27,7 +27,7 @@
 ## Windows apps
 
 <table>
-  <tr><th width="220">App</th><th width="900">What it does</th><th width="200">Get it</th></tr>
+  <tr><th width="220">App</th><th width="900">What it does</th><th width="200">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Get&nbsp;it&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th></tr>
   <tr>
     <td nowrap><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/clipfit.png" width="20" height="20" align="top" alt="">&nbsp;<a href="https://apps.microsoft.com/detail/9PF359P96KNV"><strong>ClipFit&nbsp;Free</strong></a></td>
     <td>Trim clips and export an MP4 under a size limit.</td>
