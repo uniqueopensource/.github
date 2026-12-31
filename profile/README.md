@@ -47,63 +47,181 @@
 
 ## VS Code extensions
 
-| Extension | What it does | Install |
-| --- | --- | --- |
-| [**TwinFork**](https://github.com/uniqueopensource/TwinFork) | Replay a failed checkout and find the request that broke it. | [VS Code](https://marketplace.visualstudio.com/items?itemName=uniqueoss.twinfork) · [Open VSX](https://open-vsx.org/extension/uniqueoss/twinfork) · [Guide](https://uniqueoss.com/docs/twinfork) |
-| [**Windows Setup Doctor**](https://github.com/uniqueopensource/windowssetupdoctor) | Find Python and Node.js version mismatches on Windows. | [VS Code](https://marketplace.visualstudio.com/items?itemName=uniqueoss.windowssetupdoctor) · [Open VSX](https://open-vsx.org/extension/uniqueoss/windowssetupdoctor) · [Guide](https://uniqueoss.com/docs/windowssetupdoctor) |
-| [**MergeCrew**](https://github.com/uniqueopensource/mergecrew) | Run coding agents in separate worktrees and review their changes. | [VS Code](https://marketplace.visualstudio.com/items?itemName=uniqueoss.mergecrew) · [Guide](https://uniqueoss.com/docs/mergecrew) |
-| [**PermissionProof**](https://github.com/uniqueopensource/permissionproof) | Catch mistakes in JSON permission rules as you write them. | [VS Code](https://marketplace.visualstudio.com/items?itemName=uniqueoss.permissionproof) · [Guide](https://uniqueoss.com/docs/permissionproof) |
+<table>
+  <tr><th width="221">Extension</th><th width="356">What it does</th><th width="269">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Get&nbsp;it&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th></tr>
+  <tr>
+    <td><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/logos/twinfork.svg" width="22" height="22" align="top" alt="">&nbsp;<a href="https://github.com/uniqueopensource/TwinFork"><strong>TwinFork</strong></a></td>
+    <td>Replay a failed checkout and find the request that broke it.</td>
+    <td><a href="https://marketplace.visualstudio.com/items?itemName=uniqueoss.twinfork"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/vs-code.svg" width="76" height="20" align="top" alt="TwinFork on VS Code"></a> <a href="https://open-vsx.org/extension/uniqueoss/twinfork"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/open-vsx.svg" width="69" height="20" align="top" alt="TwinFork on Open VSX"></a> <a href="https://hub.docker.com/r/uniqueoss/twinfork"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/docker.svg" width="53" height="20" align="top" alt="TwinFork on Docker Hub"></a> <a href="https://uniqueoss.com/docs/twinfork">Guide</a></td>
+  </tr>
+  <tr>
+    <td><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/logos/windowssetupdoctor.svg" width="22" height="22" align="top" alt="">&nbsp;<a href="https://github.com/uniqueopensource/windowssetupdoctor"><strong>Windows Setup Doctor</strong></a></td>
+    <td>Find Python and Node.js version mismatches on Windows.</td>
+    <td><a href="https://marketplace.visualstudio.com/items?itemName=uniqueoss.windowssetupdoctor"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/vs-code.svg" width="76" height="20" align="top" alt="Windows Setup Doctor on VS Code"></a> <a href="https://open-vsx.org/extension/uniqueoss/windowssetupdoctor"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/open-vsx.svg" width="69" height="20" align="top" alt="Windows Setup Doctor on Open VSX"></a> <a href="https://www.npmjs.com/package/@unique50101/windowssetupdoctor"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/npm.svg" width="42" height="20" align="top" alt="Windows Setup Doctor on npm"></a> <a href="https://pypi.org/project/windowssetupdoctor/"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/pypi.svg" width="44" height="20" align="top" alt="Windows Setup Doctor on PyPI"></a> <a href="https://uniqueoss.com/docs/windowssetupdoctor">Guide</a></td>
+  </tr>
+  <tr>
+    <td><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/logos/mergecrew.svg" width="22" height="22" align="top" alt="">&nbsp;<a href="https://github.com/uniqueopensource/mergecrew"><strong>MergeCrew</strong></a></td>
+    <td>Run coding agents in separate worktrees and review their changes.</td>
+    <td><a href="https://marketplace.visualstudio.com/items?itemName=uniqueoss.mergecrew"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/vs-code.svg" width="76" height="20" align="top" alt="MergeCrew on VS Code"></a> <a href="https://uniqueoss.com/docs/mergecrew">Guide</a></td>
+  </tr>
+  <tr>
+    <td><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/logos/permissionproof.svg" width="22" height="22" align="top" alt="">&nbsp;<a href="https://github.com/uniqueopensource/permissionproof"><strong>PermissionProof</strong></a></td>
+    <td>Catch mistakes in JSON permission rules as you write them.</td>
+    <td><a href="https://marketplace.visualstudio.com/items?itemName=uniqueoss.permissionproof"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/vs-code.svg" width="76" height="20" align="top" alt="PermissionProof on VS Code"></a> <a href="https://hub.docker.com/r/uniqueoss/permissionproof"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/docker.svg" width="53" height="20" align="top" alt="PermissionProof on Docker Hub"></a> <a href="https://www.npmjs.com/package/permissionproof"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/npm.svg" width="42" height="20" align="top" alt="PermissionProof on npm"></a> <a href="https://pypi.org/project/permissionproof/"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/pypi.svg" width="44" height="20" align="top" alt="PermissionProof on PyPI"></a> <a href="https://uniqueoss.com/docs/permissionproof">Guide</a></td>
+  </tr>
+</table>
 
 ## AI tools
 
-| Project | What it does |
-| --- | --- |
-| [**Need**](https://github.com/uniqueopensource/need) | Send messages, take payments or call AI through one API. |
-| [**CTP**](https://github.com/uniqueopensource/CTP) | Mask private values before you send code or logs to AI. |
-| [**DiffReceipt**](https://github.com/uniqueopensource/DiffReceipt) | Turn a coding agent's Git diff into a review pack. |
-| [**Keel**](https://github.com/uniqueopensource/Keel) | Keep project specs and memory in one place for people and AI. |
-| [**ING**](https://github.com/uniqueopensource/ING) | See which requirements a code change affects. |
-| [**OAAP**](https://github.com/uniqueopensource/OAAP) | Set agent permissions and approvals. Development preview. |
-| [**PromptSentinel**](https://github.com/uniqueopensource/PromptSentinel) | Find hidden instructions in GitHub issues and comments. |
-| [**UniqueChat**](https://github.com/uniqueopensource/uniquechat) | Download a model once, then chat with it offline. |
-| [**Vey**](https://github.com/uniqueopensource/Vey) | Browse on Windows with separate tabs for AI. |
+<table>
+  <tr><th width="176">Project</th><th width="462">What it does</th><th width="208">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Get&nbsp;it&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th></tr>
+  <tr>
+    <td><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/logos/need.svg" width="22" height="22" align="top" alt="">&nbsp;<a href="https://github.com/uniqueopensource/need"><strong>Need</strong></a></td>
+    <td>Send messages, take payments or call AI through one API.</td>
+    <td><a href="https://hub.docker.com/r/uniqueoss/need"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/docker.svg" width="53" height="20" align="top" alt="Need on Docker Hub"></a> <a href="https://www.npmjs.com/package/@uniqueoss/needkit"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/npm.svg" width="42" height="20" align="top" alt="Need on npm"></a> <a href="https://pypi.org/project/needkit/"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/pypi.svg" width="44" height="20" align="top" alt="Need on PyPI"></a></td>
+  </tr>
+  <tr>
+    <td><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/logos/ctp.svg" width="22" height="22" align="top" alt="">&nbsp;<a href="https://github.com/uniqueopensource/CTP"><strong>CTP</strong></a></td>
+    <td>Mask private values before you send code or logs to AI.</td>
+    <td><a href="https://marketplace.visualstudio.com/items?itemName=uniqueoss.ctp"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/vs-code.svg" width="76" height="20" align="top" alt="CTP on VS Code"></a> <a href="https://open-vsx.org/extension/uniqueoss/ctp"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/open-vsx.svg" width="69" height="20" align="top" alt="CTP on Open VSX"></a> <a href="https://hub.docker.com/r/uniqueoss/ctp"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/docker.svg" width="53" height="20" align="top" alt="CTP on Docker Hub"></a> <a href="https://www.npmjs.com/package/@uniqueoss/ctp"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/npm.svg" width="42" height="20" align="top" alt="CTP on npm"></a> <a href="https://pypi.org/project/ctp-protocol/"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/pypi.svg" width="44" height="20" align="top" alt="CTP on PyPI"></a> <a href="https://crates.io/crates/ctp-cli"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/crates.svg" width="60" height="20" align="top" alt="CTP on crates.io"></a></td>
+  </tr>
+  <tr>
+    <td><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/logos/diffreceipt.svg" width="22" height="22" align="top" alt="">&nbsp;<a href="https://github.com/uniqueopensource/DiffReceipt"><strong>DiffReceipt</strong></a></td>
+    <td>Turn a coding agent's Git diff into a review pack.</td>
+    <td><a href="https://marketplace.visualstudio.com/items?itemName=uniqueoss.diffreceipt"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/vs-code.svg" width="76" height="20" align="top" alt="DiffReceipt on VS Code"></a> <a href="https://open-vsx.org/extension/uniqueoss/diffreceipt"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/open-vsx.svg" width="69" height="20" align="top" alt="DiffReceipt on Open VSX"></a> <a href="https://hub.docker.com/r/uniqueoss/diffreceipt"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/docker.svg" width="53" height="20" align="top" alt="DiffReceipt on Docker Hub"></a></td>
+  </tr>
+  <tr>
+    <td><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/logos/keel.svg" width="22" height="22" align="top" alt="">&nbsp;<a href="https://github.com/uniqueopensource/Keel"><strong>Keel</strong></a></td>
+    <td>Keep project specs and memory in one place for people and AI.</td>
+    <td><a href="https://open-vsx.org/extension/uniqueoss/keel"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/open-vsx.svg" width="69" height="20" align="top" alt="Keel on Open VSX"></a> <a href="https://hub.docker.com/r/uniqueoss/keel"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/docker.svg" width="53" height="20" align="top" alt="Keel on Docker Hub"></a> <a href="https://www.npmjs.com/package/@uniqueoss/keel"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/npm.svg" width="42" height="20" align="top" alt="Keel on npm"></a></td>
+  </tr>
+  <tr>
+    <td><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/logos/ing.svg" width="22" height="22" align="top" alt="">&nbsp;<a href="https://github.com/uniqueopensource/ING"><strong>ING</strong></a></td>
+    <td>See which requirements a code change affects.</td>
+    <td><a href="https://marketplace.visualstudio.com/items?itemName=uniqueoss.ing"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/vs-code.svg" width="76" height="20" align="top" alt="ING on VS Code"></a> <a href="https://open-vsx.org/extension/uniqueoss/ing"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/open-vsx.svg" width="69" height="20" align="top" alt="ING on Open VSX"></a> <a href="https://hub.docker.com/r/uniqueoss/ing"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/docker.svg" width="53" height="20" align="top" alt="ING on Docker Hub"></a> <a href="https://pypi.org/project/uniqueoss-ing/"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/pypi.svg" width="44" height="20" align="top" alt="ING on PyPI"></a></td>
+  </tr>
+  <tr>
+    <td><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/logos/oaap.svg" width="22" height="22" align="top" alt="">&nbsp;<a href="https://github.com/uniqueopensource/OAAP"><strong>OAAP</strong></a></td>
+    <td>Set agent permissions and approvals. Development preview.</td>
+    <td><a href="https://hub.docker.com/r/uniqueoss/oaap"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/docker.svg" width="53" height="20" align="top" alt="OAAP on Docker Hub"></a> <a href="https://www.npmjs.com/package/@uniqueoss/oaap"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/npm.svg" width="42" height="20" align="top" alt="OAAP on npm"></a> <a href="https://pypi.org/project/uniqueossoaap/"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/pypi.svg" width="44" height="20" align="top" alt="OAAP on PyPI"></a></td>
+  </tr>
+  <tr>
+    <td><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/logos/promptsentinel.svg" width="22" height="22" align="top" alt="">&nbsp;<a href="https://github.com/uniqueopensource/PromptSentinel"><strong>PromptSentinel</strong></a></td>
+    <td>Find hidden instructions in GitHub issues and comments.</td>
+    <td><a href="https://github.com/uniqueopensource/PromptSentinel"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/github.svg" width="53" height="20" align="top" alt="PromptSentinel on GitHub"></a></td>
+  </tr>
+  <tr>
+    <td><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/logos/uniquechat.svg" width="22" height="22" align="top" alt="">&nbsp;<a href="https://github.com/uniqueopensource/uniquechat"><strong>UniqueChat</strong></a></td>
+    <td>Download a model once, then chat with it offline.</td>
+    <td><a href="https://hub.docker.com/r/uniqueoss/uniquechat"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/docker.svg" width="53" height="20" align="top" alt="UniqueChat on Docker Hub"></a> <a href="https://pypi.org/project/uniquechat/"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/pypi.svg" width="44" height="20" align="top" alt="UniqueChat on PyPI"></a> <a href="https://colab.research.google.com/github/uniqueopensource/uniquechat/blob/main/UniqueChat.ipynb"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/colab.svg" width="52" height="20" align="top" alt="UniqueChat on Colab"></a></td>
+  </tr>
+  <tr>
+    <td><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/logos/vey.svg" width="22" height="22" align="top" alt="">&nbsp;<a href="https://github.com/uniqueopensource/Vey"><strong>Vey</strong></a></td>
+    <td>Browse on Windows with separate tabs for AI.</td>
+    <td><a href="https://github.com/uniqueopensource/Vey"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/github.svg" width="53" height="20" align="top" alt="Vey on GitHub"></a></td>
+  </tr>
+</table>
 
 ## Python and notebooks
 
-| Project | What it does | Get it |
-| --- | --- | --- |
-| [**Notebook Doctor**](https://github.com/uniqueopensource/notebookdoctor) | Find the first broken cell in a notebook. | [PyPI](https://pypi.org/project/notebookdoctor/) · [Colab](https://colab.research.google.com/github/uniqueopensource/notebookdoctor/blob/main/examples/NotebookDoctor.ipynb) |
-| [**EnvBridge**](https://github.com/uniqueopensource/envbridge) | Move notebooks between Colab, Kaggle, Jupyter and VS Code. | [PyPI](https://pypi.org/project/envbridge/) · [Colab](https://colab.research.google.com/github/uniqueopensource/envbridge/blob/main/examples/EnvBridge.ipynb) |
-| [**SheetReview**](https://github.com/uniqueopensource/unique-sheetreview) | Highlight data problems in a copy of your spreadsheet. | [PyPI](https://pypi.org/project/unique-sheetreview/) · [Colab](https://colab.research.google.com/github/uniqueopensource/unique-sheetreview/blob/main/SheetReview.ipynb) |
-| [**Unique Interface**](https://github.com/uniqueopensource/unique-interface) | Turn a Python function into a browser app. | [PyPI](https://pypi.org/project/unique-interface/) |
+<table>
+  <tr><th width="186">Project</th><th width="474">What it does</th><th width="186">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Get&nbsp;it&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th></tr>
+  <tr>
+    <td><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/logos/notebookdoctor.svg" width="22" height="22" align="top" alt="">&nbsp;<a href="https://github.com/uniqueopensource/notebookdoctor"><strong>Notebook Doctor</strong></a></td>
+    <td>Find the first broken cell in a notebook.</td>
+    <td><a href="https://hub.docker.com/r/uniqueoss/notebookdoctor"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/docker.svg" width="53" height="20" align="top" alt="Notebook Doctor on Docker Hub"></a> <a href="https://pypi.org/project/notebookdoctor/"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/pypi.svg" width="44" height="20" align="top" alt="Notebook Doctor on PyPI"></a> <a href="https://colab.research.google.com/github/uniqueopensource/notebookdoctor/blob/main/examples/NotebookDoctor.ipynb"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/colab.svg" width="52" height="20" align="top" alt="Notebook Doctor on Colab"></a></td>
+  </tr>
+  <tr>
+    <td><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/logos/envbridge.svg" width="22" height="22" align="top" alt="">&nbsp;<a href="https://github.com/uniqueopensource/envbridge"><strong>EnvBridge</strong></a></td>
+    <td>Move notebooks between Colab, Kaggle, Jupyter and VS Code.</td>
+    <td><a href="https://hub.docker.com/r/uniqueoss/envbridge"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/docker.svg" width="53" height="20" align="top" alt="EnvBridge on Docker Hub"></a> <a href="https://pypi.org/project/envbridge/"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/pypi.svg" width="44" height="20" align="top" alt="EnvBridge on PyPI"></a> <a href="https://colab.research.google.com/github/uniqueopensource/envbridge/blob/main/examples/EnvBridge.ipynb"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/colab.svg" width="52" height="20" align="top" alt="EnvBridge on Colab"></a></td>
+  </tr>
+  <tr>
+    <td><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/logos/sheetreview.svg" width="22" height="22" align="top" alt="">&nbsp;<a href="https://github.com/uniqueopensource/unique-sheetreview"><strong>SheetReview</strong></a></td>
+    <td>Highlight data problems in a copy of your spreadsheet.</td>
+    <td><a href="https://hub.docker.com/r/uniqueoss/unique-sheetreview"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/docker.svg" width="53" height="20" align="top" alt="SheetReview on Docker Hub"></a> <a href="https://pypi.org/project/unique-sheetreview/"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/pypi.svg" width="44" height="20" align="top" alt="SheetReview on PyPI"></a> <a href="https://colab.research.google.com/github/uniqueopensource/unique-sheetreview/blob/main/SheetReview.ipynb"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/colab.svg" width="52" height="20" align="top" alt="SheetReview on Colab"></a></td>
+  </tr>
+  <tr>
+    <td><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/logos/uniqueinterface.svg" width="22" height="22" align="top" alt="">&nbsp;<a href="https://github.com/uniqueopensource/unique-interface"><strong>Unique Interface</strong></a></td>
+    <td>Turn a Python function into a browser app.</td>
+    <td><a href="https://pypi.org/project/unique-interface/"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/pypi.svg" width="44" height="20" align="top" alt="Unique Interface on PyPI"></a></td>
+  </tr>
+</table>
 
 ## GitHub Actions
 
-| Action | What it does | Get it |
-| --- | --- | --- |
-| [**Redo**](https://github.com/uniqueopensource/redo) | See which manual tests to repeat after a pull request changes. | [Marketplace](https://github.com/marketplace/actions/redo-manual-qa) |
-| [**Backport Revert Alert**](https://github.com/uniqueopensource/backport-revert-alert) | Find release branches that received a fix you just reverted. | [Marketplace](https://github.com/marketplace/actions/backport-revert-alert) |
-| [**Traffic Dashboard**](https://github.com/uniqueopensource/traffic-dashboard) | Chart your repository's views and clones. | [Install](https://github.com/uniqueopensource/traffic-dashboard#install) |
-| [**Commit Rally**](https://github.com/uniqueopensource/commit-rally) | Race on a track built from your GitHub contributions. | [Marketplace](https://github.com/marketplace/actions/commit-rally) · [Play](https://uniqueopensource.github.io/commit-rally/) |
+<table>
+  <tr><th width="210">Action</th><th width="466">What it does</th><th width="170">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Get&nbsp;it&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th></tr>
+  <tr>
+    <td><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/logos/redo.svg" width="22" height="22" align="top" alt="">&nbsp;<a href="https://github.com/uniqueopensource/redo"><strong>Redo</strong></a></td>
+    <td>See which manual tests to repeat after a pull request changes.</td>
+    <td><a href="https://github.com/marketplace/actions/redo-manual-qa"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/marketplace.svg" width="105" height="20" align="top" alt="Redo on GitHub Marketplace"></a></td>
+  </tr>
+  <tr>
+    <td><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/logos/backportrevertalert.svg" width="22" height="22" align="top" alt="">&nbsp;<a href="https://github.com/uniqueopensource/backport-revert-alert"><strong>Backport Revert Alert</strong></a></td>
+    <td>Find release branches that received a fix you just reverted.</td>
+    <td><a href="https://github.com/marketplace/actions/backport-revert-alert"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/marketplace.svg" width="105" height="20" align="top" alt="Backport Revert Alert on GitHub Marketplace"></a></td>
+  </tr>
+  <tr>
+    <td><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/logos/trafficdashboard.svg" width="22" height="22" align="top" alt="">&nbsp;<a href="https://github.com/uniqueopensource/traffic-dashboard"><strong>Traffic Dashboard</strong></a></td>
+    <td>Chart your repository's views and clones.</td>
+    <td><a href="https://github.com/uniqueopensource/traffic-dashboard#install"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/github.svg" width="53" height="20" align="top" alt="Install Traffic Dashboard from GitHub"></a></td>
+  </tr>
+  <tr>
+    <td><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/logos/commitrally.svg" width="22" height="22" align="top" alt="">&nbsp;<a href="https://github.com/uniqueopensource/commit-rally"><strong>Commit Rally</strong></a></td>
+    <td>Race on a track built from your GitHub contributions.</td>
+    <td><a href="https://github.com/marketplace/actions/commit-rally"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/marketplace.svg" width="105" height="20" align="top" alt="Commit Rally on GitHub Marketplace"></a> <a href="https://uniqueopensource.github.io/commit-rally/">Play</a></td>
+  </tr>
+</table>
 
-Also available as actions: [TwinFork](https://github.com/marketplace/actions/twinfork-behavioral-check) · [Windows Setup Doctor](https://github.com/marketplace/actions/windows-setup-doctor-by-uniqueoss) · [PermissionProof](https://github.com/marketplace/actions/permissionproof) · [Depyore](https://github.com/marketplace/actions/depyore-project-recovery-scan)
+Also available as actions: [CTP](https://github.com/marketplace/actions/ctp-context-check) · [TwinFork](https://github.com/marketplace/actions/twinfork-behavioral-check) · [Windows Setup Doctor](https://github.com/marketplace/actions/windows-setup-doctor-by-uniqueoss) · [PermissionProof](https://github.com/marketplace/actions/permissionproof) · [Depyore](https://github.com/marketplace/actions/depyore-project-recovery-scan)
 
 ## Setup and upgrades
 
-| Project | What it does | Get it |
-| --- | --- | --- |
-| [**Project Ready**](https://github.com/uniqueopensource/project-ready) | Find missing packages and settings before you run a project. | [npm](https://www.npmjs.com/package/@unique50101/project-ready) |
-| [**Depyore**](https://github.com/uniqueopensource/depyore) | Rebuild the environment for an old Python or Node.js project. | [PyPI](https://pypi.org/project/depyore/) |
-| [**VersionHop**](https://github.com/uniqueopensource/VersionHop) | Plan an Immich or Nextcloud upgrade. | [GitHub](https://github.com/uniqueopensource/VersionHop) |
-| [**BranchState**](https://github.com/uniqueopensource/branchstate) | Restore a data snapshot into a separate workspace. Source preview. | [Build it](https://github.com/uniqueopensource/branchstate#quick-start) |
+<table>
+  <tr><th width="166">Project</th><th width="484">What it does</th><th width="196">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Get&nbsp;it&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th></tr>
+  <tr>
+    <td><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/logos/projectready.svg" width="22" height="22" align="top" alt="">&nbsp;<a href="https://github.com/uniqueopensource/project-ready"><strong>Project Ready</strong></a></td>
+    <td>Find missing packages and settings before you run a project.</td>
+    <td><a href="https://hub.docker.com/r/uniqueoss/project-ready"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/docker.svg" width="53" height="20" align="top" alt="Project Ready on Docker Hub"></a> <a href="https://www.npmjs.com/package/@unique50101/project-ready"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/npm.svg" width="42" height="20" align="top" alt="Project Ready on npm"></a></td>
+  </tr>
+  <tr>
+    <td><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/logos/depyore.svg" width="22" height="22" align="top" alt="">&nbsp;<a href="https://github.com/uniqueopensource/depyore"><strong>Depyore</strong></a></td>
+    <td>Rebuild the environment for an old Python or Node.js project.</td>
+    <td><a href="https://hub.docker.com/r/uniqueoss/depyore"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/docker.svg" width="53" height="20" align="top" alt="Depyore on Docker Hub"></a> <a href="https://pypi.org/project/depyore/"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/pypi.svg" width="44" height="20" align="top" alt="Depyore on PyPI"></a></td>
+  </tr>
+  <tr>
+    <td><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/logos/versionhop.svg" width="22" height="22" align="top" alt="">&nbsp;<a href="https://github.com/uniqueopensource/VersionHop"><strong>VersionHop</strong></a></td>
+    <td>Plan an Immich or Nextcloud upgrade.</td>
+    <td><a href="https://hub.docker.com/r/uniqueoss/versionhop"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/docker.svg" width="53" height="20" align="top" alt="VersionHop on Docker Hub"></a> <a href="https://github.com/uniqueopensource/VersionHop"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/github.svg" width="53" height="20" align="top" alt="VersionHop on GitHub"></a></td>
+  </tr>
+  <tr>
+    <td><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/logos/branchstate.svg" width="22" height="22" align="top" alt="">&nbsp;<a href="https://github.com/uniqueopensource/branchstate"><strong>BranchState</strong></a></td>
+    <td>Restore a data snapshot into a separate workspace. Source preview.</td>
+    <td><a href="https://hub.docker.com/r/uniqueoss/branchstate"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/docker.svg" width="53" height="20" align="top" alt="BranchState on Docker Hub"></a> <a href="https://github.com/uniqueopensource/branchstate#quick-start">Build it</a></td>
+  </tr>
+</table>
 
 ## More projects
 
-| Project | What it does |
-| --- | --- |
-| [**Wikeep**](https://github.com/uniqueopensource/wikeep) | Write a team wiki together, live. |
-| [**Developer Toolkit A–Z**](https://github.com/uniqueopensource/developerfieldbook) | Pick tools by language or by what you want to build. |
-| [**NeuroCloak**](https://github.com/uniqueopensource/NeuroCloak) | Inspect strings in a file without running it. |
+<table>
+  <tr><th width="222">Project</th><th width="434">What it does</th><th width="190">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Get&nbsp;it&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th></tr>
+  <tr>
+    <td><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/logos/wikeep.svg" width="22" height="22" align="top" alt="">&nbsp;<a href="https://github.com/uniqueopensource/wikeep"><strong>Wikeep</strong></a></td>
+    <td>Write a team wiki together, live.</td>
+    <td><a href="https://hub.docker.com/r/uniqueoss/wikeep"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/docker.svg" width="53" height="20" align="top" alt="Wikeep on Docker Hub"></a> <a href="https://www.npmjs.com/package/@uniqueoss/wikeep"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/npm.svg" width="42" height="20" align="top" alt="Wikeep on npm"></a> <a href="https://pypi.org/project/wikeep/"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/pypi.svg" width="44" height="20" align="top" alt="Wikeep on PyPI"></a></td>
+  </tr>
+  <tr>
+    <td><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/logos/developerfieldbook.svg" width="22" height="22" align="top" alt="">&nbsp;<a href="https://github.com/uniqueopensource/developerfieldbook"><strong>Developer Toolkit A–Z</strong></a></td>
+    <td>Pick tools by language or by what you want to build.</td>
+    <td><a href="https://github.com/uniqueopensource/developerfieldbook"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/github.svg" width="53" height="20" align="top" alt="Developer Toolkit A–Z on GitHub"></a></td>
+  </tr>
+  <tr>
+    <td><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/logos/neurocloak.svg" width="22" height="22" align="top" alt="">&nbsp;<a href="https://github.com/uniqueopensource/NeuroCloak"><strong>NeuroCloak</strong></a></td>
+    <td>Inspect strings in a file without running it.</td>
+    <td><a href="https://github.com/uniqueopensource/NeuroCloak"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/github.svg" width="53" height="20" align="top" alt="NeuroCloak on GitHub"></a></td>
+  </tr>
+</table>
 
 [All packages](https://uniqueoss.com/#packages) · [Microsoft Store](https://apps.microsoft.com/search/publisher?name=uniqueoss) · [VS Code Marketplace](https://marketplace.visualstudio.com/publishers/uniqueoss) · [Open VSX](https://open-vsx.org/namespace/uniqueoss)
 
