@@ -84,33 +84,35 @@ export function bot({ api, actions = api, repo, now = Date.now, wait = sleep, lo
   }
   // Only maintainers decide for someone else. The limit for /take does not apply.
   async function assign(issue, user, { action, login }) {
+    const it = issue.pull_request ? 'this pull request' : 'this issue'
     if (!(await maintainer(user)))
-      return say(issue.number, `@${user.login}, only maintainers can use \`/${action}\`. To take this issue yourself, comment \`/take\`. To give up your own, comment \`/drop\`.`)
+      return say(issue.number, `@${user.login}, only maintainers can use \`/${action}\`.${issue.pull_request ? '' : ' To take this issue yourself, comment `/take`. To give up your own, comment `/drop`.'}`)
     const same = (a) => a.login.toLowerCase() === login.toLowerCase()
     const path = `${base}/issues/${issue.number}/assignees`
     const fresh = await api.get(`${base}/issues/${issue.number}`)
     const current = fresh.assignees.find(same)
     if (action === 'unassign') {
-      if (!current) return say(issue.number, `@${user.login}, this issue is not assigned to ${login}.`)
+      if (!current) return say(issue.number, `@${user.login}, ${it} is not assigned to ${login}.`)
       await api.del(path, { assignees: [current.login] })
-      return say(issue.number, `@${current.login} is no longer assigned to this issue.`)
+      return say(issue.number, `@${current.login} is no longer assigned to ${it}.`)
     }
-    if (fresh.state !== 'open') return say(issue.number, `@${user.login}, this issue is already closed.`)
-    if (current) return say(issue.number, `@${user.login}, this issue is already assigned to ${current.login}.`)
+    if (fresh.state !== 'open') return say(issue.number, `@${user.login}, ${it} is already closed.`)
+    if (current) return say(issue.number, `@${user.login}, ${it} is already assigned to ${current.login}.`)
     if (fresh.assignees.length)
-      return say(issue.number, `@${user.login}, this issue is assigned to ${fresh.assignees.map((a) => a.login).join(', ')}. Comment \`/unassign @${fresh.assignees[0].login}\` first.`)
+      return say(issue.number, `@${user.login}, ${it} is assigned to ${fresh.assignees.map((a) => a.login).join(', ')}. Comment \`/unassign @${fresh.assignees[0].login}\` first.`)
     // GitHub leaves out people it does not allow, usually without an error.
     let after = null
     try { after = await api.post(path, { assignees: [login] }) } catch (e) { if (![404, 422].includes(e.status)) throw e }
     if (!after?.assignees.some(same))
-      return say(issue.number, `@${user.login}, GitHub did not let me assign this to @${login}. Check the name. Someone without access to this repository has to comment on this issue first, and can also comment \`/take\`.`)
+      return say(issue.number, `@${user.login}, GitHub did not let me assign this to @${login}. Check the name. Someone without access to this repository has to comment here first.`)
+    if (issue.pull_request) return say(issue.number, `This pull request is assigned to you, @${login}.`)
     return say(issue.number, `This issue is yours, @${login}. When you open a pull request, write \`Closes #${issue.number}\` in its description. If your plans change, comment \`/drop\`.`)
   }
   async function commented(issue, comment) {
     if (comment.user.type === 'Bot') return
     const cmd = issue.pull_request ? null : lib.command(comment.body)
     if (cmd) return cmd === 'take' ? take(issue, comment.user) : drop(issue, comment.user)
-    const other = issue.pull_request ? null : lib.assignment(comment.body)
+    const other = lib.assignment(comment.body)
     if (other) return assign(issue, comment.user, other)
     if (names(issue).includes('needs info') && comment.user.login === issue.user.login) await unlabel(issue.number, 'needs info')
     if (names(issue).includes('needs reply') && (await maintainer(comment.user))) await unlabel(issue.number, 'needs reply')

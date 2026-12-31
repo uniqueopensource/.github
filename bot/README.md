@@ -11,8 +11,8 @@ One bot for all UniqueOSS projects. It runs on GitHub Actions, so there is no se
 | A new issue looks like an open one | It links the similar issues. It never closes anything |
 | Someone comments `/take` | The issue is assigned to them, up to two at a time |
 | Someone comments `/drop` | The issue is free again |
-| A maintainer comments `/assign @name` | The issue is assigned to that person. GitHub only allows people with access, or people who have commented on the issue |
-| A maintainer comments `/unassign @name` | That person is removed from the issue |
+| A maintainer comments `/assign @name` | The issue or pull request is assigned to that person. GitHub only allows people with access, or people who have commented there |
+| A maintainer comments `/unassign @name` | That person is removed from the issue or pull request |
 | A pull request is opened | Labels are added from the changed files |
 | Checks fail on a pull request | One comment names the failed step and tests. It is updated when the checks run again |
 | A contributor's pull request is merged | Thanks, and a link to a free `good first issue` |
