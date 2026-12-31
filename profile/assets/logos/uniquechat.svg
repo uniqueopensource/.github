@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="96" height="96" viewBox="0 0 96 96" role="img" aria-label="UniqueChat">
+  <defs><clipPath id="r"><rect width="96" height="96" rx="21"/></clipPath></defs>
+  <g clip-path="url(#r)"><rect width="96" height="96" fill="#7c3aed"/><g transform="translate(18 18) scale(2.5)" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5h16v11.5H11L6 20.5V16H4z"/><path d="M8.5 9h7M8.5 12h4"/></g></g>
+  <rect x=".75" y=".75" width="94.5" height="94.5" rx="20.25" fill="none" stroke="#8b949e" stroke-opacity=".45" stroke-width="1.5"/>
+</svg>

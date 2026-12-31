@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="96" height="96" viewBox="0 0 96 96" role="img" aria-label="Commit Rally">
+  <defs><clipPath id="r"><rect width="96" height="96" rx="21"/></clipPath></defs>
+  <g clip-path="url(#r)"><rect width="96" height="96" fill="#2da44e"/><g transform="translate(18 18) scale(2.5)" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21.500V3.500c4-2 8 2 14 0v10.500c-6 2-10-2-14 0"/></g></g>
+  <rect x=".75" y=".75" width="94.5" height="94.5" rx="20.25" fill="none" stroke="#8b949e" stroke-opacity=".45" stroke-width="1.5"/>
+</svg>
