@@ -5,6 +5,7 @@ const COLORS = { ci: '1d76db', testing: '0e8a16', dependencies: '0366d6', docume
 const WAIT = 48 * 3600e3
 const MAX_TAKEN = 2
 const RECENT = 7 * 864e5
+const PLAN_GAP = 7.5 * 3600e3 // at most three planned issues a day
 const names = (item) => (item.labels ?? []).map((l) => l.name)
 
 export function bot({ api, actions = api, repo, now = Date.now, log = console.log, testCommand = '' }) {
@@ -118,6 +119,10 @@ export function bot({ api, actions = api, repo, now = Date.now, log = console.lo
     await pullRequests()
     await slowReplies()
   }
+  async function scheduled() {
+    try { await nextPlanned() } catch (e) { log('Planned issue not posted: ' + e.message) }
+    await hourly()
+  }
 
   async function checksFinished(run) {
     if (run.event !== 'pull_request' || !['failure', 'success'].includes(run.conclusion)) return
@@ -168,27 +173,44 @@ export function bot({ api, actions = api, repo, now = Date.now, log = console.lo
     }
   }
 
+  const planFile = () => orNull(actions.get(`${base}/contents/.github/planned-issues.json`))
+  function readPlan(file) {
+    const planned = JSON.parse(Buffer.from(file.content, 'base64').toString('utf8'))
+    if (!Array.isArray(planned) || planned.some((p) => typeof p.title !== 'string' || !p.title.trim())) throw new Error('Every planned issue needs a title.')
+    return planned
+  }
+  // A maintainer may rename an issue, so the text counts as well as the title.
+  const text = (s) => String(s ?? '').replaceAll('\r\n', '\n').trim()
+  const isPosted = (p, issues) => issues.some((i) => i.title === p.title.trim() || (text(p.body) && text(i.body) === text(p.body)))
+  async function postOne(p) {
+    const issue = await api.post(`${base}/issues`, { title: p.title.trim(), body: String(p.body ?? ''), labels: p.labels ?? ['help wanted'] })
+    log(`Posted #${issue.number}`)
+  }
+
+  /** Posts one planned issue, but never two within a few hours. */
+  async function nextPlanned() {
+    const file = await planFile()
+    if (!file) return
+    const planned = readPlan(file)
+    const issues = await api.all(`${base}/issues?state=all`, 50)
+    if (issues.some((i) => i.user?.type === 'Bot' && !i.pull_request && now() - Date.parse(i.created_at) < PLAN_GAP)) return
+    const next = planned.find((p) => !isPosted(p, issues))
+    if (next) await postOne(next)
+  }
+
   async function postIssues({ title, body, count }) {
     let planned
     if (title?.trim()) planned = [{ title: title.trim(), body: body ?? '', labels: ['help wanted'] }]
     else {
-      const file = await orNull(actions.get(`${base}/contents/.github/planned-issues.json`))
+      const file = await planFile()
       if (!file) throw new Error('Give a title, or add .github/planned-issues.json to the default branch.')
-      planned = JSON.parse(Buffer.from(file.content, 'base64').toString('utf8'))
+      planned = readPlan(file)
     }
-    if (!Array.isArray(planned) || planned.some((p) => typeof p.title !== 'string' || !p.title.trim())) throw new Error('Every planned issue needs a title.')
     const limit = Math.min(5, Math.max(1, Number(count) || 1))
-    const known = new Set((await api.all(`${base}/issues?state=all`, 50)).map((i) => i.title))
-    let made = 0
-    for (const p of planned) {
-      if (made === limit) break
-      if (known.has(p.title.trim())) continue
-      const issue = await api.post(`${base}/issues`, { title: p.title.trim(), body: String(p.body ?? ''), labels: p.labels ?? ['help wanted'] })
-      known.add(issue.title)
-      made++
-      log(`Posted #${issue.number}`)
-    }
-    log(`${made} new issue(s) posted.`)
+    const issues = await api.all(`${base}/issues?state=all`, 50)
+    const fresh = planned.filter((p, n) => !isPosted(p, issues) && planned.findIndex((q) => q.title.trim() === p.title.trim()) === n).slice(0, limit)
+    for (const p of fresh) await postOne(p)
+    log(`${fresh.length} new issue(s) posted.`)
   }
 
   async function draftRelease(tag) {
@@ -222,7 +244,7 @@ export function bot({ api, actions = api, repo, now = Date.now, log = console.lo
     if (name === 'issues' && event.action === 'opened') return issueOpened(event.issue)
     if (name === 'issue_comment' && event.action === 'created') return commented(event.issue, event.comment)
     if (name === 'workflow_run') return checksFinished(event.workflow_run)
-    if (name === 'schedule') return hourly()
+    if (name === 'schedule') return scheduled()
     if (name === 'workflow_dispatch' && inputs.task === 'post-issues') return postIssues(inputs)
     if (name === 'workflow_dispatch' && inputs.task === 'check-now') return hourly()
     log('Nothing to do for this event.')
