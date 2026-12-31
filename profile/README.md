@@ -102,7 +102,7 @@ Also available as actions: [TwinFork](https://github.com/marketplace/actions/twi
 </p>
 
 <!-- CONTRIBUTORS:START -->
-<h2>Contributors <a href="https://github.com/orgs/uniqueopensource/repositories"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/contributors/count.svg" alt="21" height="20" align="top"/></a></h2>
+<h2>Contributors <a href="https://github.com/orgs/uniqueopensource/repositories"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/contributors/count.svg" alt="20" height="20" align="top"/></a></h2>
 <p>Thank you to everyone who has contributed to a UniqueOSS project.</p>
 <p>
   <a href="https://github.com/KPhanindraReddy" title="KPhanindraReddy"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/contributors/kphanindrareddy.svg" width="40" height="40" alt="KPhanindraReddy"/></a>
@@ -110,7 +110,6 @@ Also available as actions: [TwinFork](https://github.com/marketplace/actions/twi
   <a href="https://github.com/durgeshmatam" title="durgeshmatam"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/contributors/durgeshmatam.svg" width="40" height="40" alt="durgeshmatam"/></a>
   <a href="https://github.com/jamalstingray" title="jamalstingray"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/contributors/jamalstingray.svg" width="40" height="40" alt="jamalstingray"/></a>
   <a href="https://github.com/Devesh-Yadav10" title="Devesh-Yadav10"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/contributors/devesh-yadav10.svg" width="40" height="40" alt="Devesh-Yadav10"/></a>
-  <a href="https://github.com/claude" title="claude"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/contributors/claude.svg" width="40" height="40" alt="claude"/></a>
   <a href="https://github.com/Fr0styBox" title="Fr0styBox"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/contributors/fr0stybox.svg" width="40" height="40" alt="Fr0styBox"/></a>
   <a href="https://github.com/SuNeK9" title="SuNeK9"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/contributors/sunek9.svg" width="40" height="40" alt="SuNeK9"/></a>
   <a href="https://github.com/ame-ml-ai" title="ame-ml-ai"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/contributors/ame-ml-ai.svg" width="40" height="40" alt="ame-ml-ai"/></a>
