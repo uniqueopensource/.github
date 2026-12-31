@@ -26,11 +26,24 @@
 
 ## Windows apps
 
-| App | What it does | Get it |
-| --- | --- | --- |
-| <img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/clipfit.png" width="20" height="20" align="top" alt=""> [**ClipFit Free**](https://apps.microsoft.com/detail/9PF359P96KNV) | Trim clips and export an MP4 under a size limit. | <a href="https://apps.microsoft.com/detail/9PF359P96KNV"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/microsoft-store.svg" width="102" height="28" align="top" alt="Get ClipFit Free from the Microsoft Store"></a> |
-| <img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/reportlaunch.png" width="20" height="20" align="top" alt=""> [**ReportLaunch**](https://apps.microsoft.com/detail/9N0M2Z9SDDPW) | Check Excel and CSV reports for duplicate keys. | <a href="https://apps.microsoft.com/detail/9N0M2Z9SDDPW"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/microsoft-store.svg" width="102" height="28" align="top" alt="Get ReportLaunch from the Microsoft Store"></a> |
-| <img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/resetready.png" width="20" height="20" align="top" alt=""> [**ResetReady**](https://apps.microsoft.com/detail/9PPBKDL7W68K) | Check your backup before you reset Windows. | <a href="https://apps.microsoft.com/detail/9PPBKDL7W68K"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/microsoft-store.svg" width="102" height="28" align="top" alt="Get ResetReady from the Microsoft Store"></a> |
+<table>
+  <tr><th width="220">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;App&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th><th width="900">What it does</th><th width="200">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Get&nbsp;it&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th></tr>
+  <tr>
+    <td nowrap><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/clipfit.png" width="20" height="20" align="top" alt="">&nbsp;<a href="https://apps.microsoft.com/detail/9PF359P96KNV"><strong>ClipFit&nbsp;Free</strong></a></td>
+    <td>Trim clips and export an MP4 under a size limit.</td>
+    <td align="center"><a href="https://apps.microsoft.com/detail/9PF359P96KNV"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/microsoft-store.svg" width="102" height="28" align="top" alt="Get ClipFit Free from the Microsoft Store"></a></td>
+  </tr>
+  <tr>
+    <td nowrap><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/reportlaunch.png" width="20" height="20" align="top" alt="">&nbsp;<a href="https://apps.microsoft.com/detail/9N0M2Z9SDDPW"><strong>ReportLaunch</strong></a></td>
+    <td>Check Excel and CSV reports for duplicate keys.</td>
+    <td align="center"><a href="https://apps.microsoft.com/detail/9N0M2Z9SDDPW"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/microsoft-store.svg" width="102" height="28" align="top" alt="Get ReportLaunch from the Microsoft Store"></a></td>
+  </tr>
+  <tr>
+    <td nowrap><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/resetready.png" width="20" height="20" align="top" alt="">&nbsp;<a href="https://apps.microsoft.com/detail/9PPBKDL7W68K"><strong>ResetReady</strong></a></td>
+    <td>Check your backup before you reset Windows.</td>
+    <td align="center"><a href="https://apps.microsoft.com/detail/9PPBKDL7W68K"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/microsoft-store.svg" width="102" height="28" align="top" alt="Get ResetReady from the Microsoft Store"></a></td>
+  </tr>
+</table>
 
 ## VS Code extensions
 
