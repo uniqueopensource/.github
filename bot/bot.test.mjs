@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { bot, weekly } from './tasks.mjs'
 import * as lib from './lib.mjs'
 import { discord } from './discord.mjs'
+import { watch } from './commits.mjs'
 
 const NOW = Date.parse('2027-01-10T00:00:00Z')
 const ago = (h) => new Date(NOW - h * 3600e3).toISOString()
@@ -201,39 +202,71 @@ test('a later pass updates the old comment, and stale commits are ignored', asyn
   await other.bot.handle('workflow_run', { workflow_run: run })
   assert.equal(other.calls.length, 0)
 })
-// Pushes to a pull request from someone's fork, as the checks start.
-async function push({ runs = [], commits = ['a1', 'b2'], notify, ...o } = {}) {
-  const fork = { full_name: 'ann/r', owner: { login: 'ann' } }
-  const now = { id: 9, workflow_id: 8, event: 'pull_request', head_sha: 'b2', head_branch: 'fix', head_repository: fork, created_at: ago(1), actor: { login: 'ann' }, ...o }
-  const sent = [], logs = []
-  const h = hub({ pulls: [{ number: 5, title: 'Fix @everyone [x](y)', created_at: ago(3), user: user('ann'), head: { sha: 'b2' } }] })
-  const all = h.api.all, get = h.api.get
-  h.api.all = async (p) => (/\/pulls\/5\/commits/.test(p) ? commits.map((sha) => ({ sha, commit: { message: `Do ${sha} @here\n\nmore` } })) : all(p))
-  h.api.get = async (p) => (/\/actions\/workflows\/8\/runs/.test(p) ? { workflow_runs: runs.map((r) => ({ head_repository: fork, ...r })) } : get(p))
-  await bot({ api: h.api, repo: 'o/r', now: () => NOW, log: (t) => logs.push(t), notify: notify === undefined ? async (m) => sent.push(m) : notify })
-    .handle('workflow_run', { action: 'requested', workflow_run: now })
-  return { sent, logs, calls: h.calls }
+// The watcher: pull requests of the whole organization, compared with last time.
+function org({ prs, commits = {}, fail = false }) {
+  const sent = [], logs = [], reads = []
+  const api = {
+    all: async (p) => commits[p.match(/pulls\/(\d+)\/commits/)[1]],
+    get: async (p) => {
+      reads.push(p)
+      if (p.startsWith('/search/')) {
+        assert.match(decodeURIComponent(p), /org:o is:pr is:open is:public/)
+        return { total_count: prs.length, incomplete_results: false, items: /[?&]page=1(&|$)/.test(p) ? prs.map((x) => ({ number: x.number, updated_at: x.updated, user: x.user ?? user('ann'), repository_url: 'https://api.github.com/repos/o/r' })) : [] }
+      }
+      const x = prs.find((y) => p === '/repos/o/r/pulls/' + y.number)
+      return { number: x.number, title: 'Fix @everyone [x](y)', state: 'open', created_at: x.created, user: user('ann'), head: { sha: x.sha, repo: x.gone ? null : { full_name: x.from ?? 'ann/r' } } }
+    },
+  }
+  const notify = async (m) => { if (fail) throw new Error('Discord returned 500'); sent.push(m) }
+  return { sent, logs, reads, run: (state) => watch({ api, org: 'o', state, notify, log: (t) => logs.push(t) }) }
 }
-test('commits added to an open pull request are sent to Discord once', async () => {
-  const first = { id: 1, head_sha: 'a1' }
-  const { sent, calls } = await push({ runs: [first, { id: 9, head_sha: 'b2' }, { id: 7, head_sha: 'zz', head_repository: { full_name: 'other/r' } }] })
-  assert.equal(sent.length, 1)
-  assert.equal(calls.length, 0)
-  assert.equal(sent[0].author.name, 'ann added 1 commit')
-  assert.equal(sent[0].url, 'https://github.com/o/r/pull/5')
-  assert.match(sent[0].description, /Do b2/)
-  assert.doesNotMatch(sent[0].title + sent[0].description, /@everyone|@here|more|Do a1/)
-  assert.match((await push({ runs: [{ id: 1, head_sha: 'gone' }] })).sent[0].author.name, /updated the commits/)
+const c = (sha, hours, message = `Do ${sha} @here\n\nmore`) => ({ sha, commit: { message, committer: { date: ago(hours) } }, author: { login: 'bob', avatar_url: 'https://a/b' } })
+test('the first run only remembers, later runs announce new commits once', async () => {
+  const pr = { number: 5, sha: 'a1', updated: ago(3), created: ago(9) }
+  const o = org({ prs: [pr], commits: { 5: [c('a1', 10)] } })
+  let state = await o.run(null)
+  assert.equal(o.sent.length, 0)
+  state = await o.run(state)
+  assert.equal(o.reads.filter((p) => /pulls/.test(p)).length, 1) // nothing changed, so nothing was read again
+  Object.assign(pr, { sha: 'b2', updated: ago(1) })
+  const p = org({ prs: [pr], commits: { 5: [c('a1', 10), c('b2', 1)] } })
+  state = await p.run(state)
+  assert.equal(p.sent.length, 1)
+  assert.equal(p.sent[0].author.name, 'bob added 1 commit')
+  assert.equal(p.sent[0].url, 'https://github.com/o/r/pull/5')
+  assert.match(p.sent[0].description, /Do b2/)
+  assert.doesNotMatch(p.sent[0].title + p.sent[0].description, /@everyone|@here|more|Do a1/)
+  await p.run(state)
+  assert.equal(p.sent.length, 1)
 })
-test('opening, reopening and pushes inside the repository send nothing', async () => {
-  assert.equal((await push({ created_at: ago(3) })).sent.length, 0)
-  assert.equal((await push({ runs: [{ id: 1, head_sha: 'b2' }] })).sent.length, 0)
-  assert.equal((await push({ head_repository: { full_name: 'o/r', owner: { login: 'o' } } })).sent.length, 0)
-  assert.equal((await push({ event: 'push' })).sent.length, 0)
+test('a new pull request is silent unless commits came after it was opened', async () => {
+  const state = { version: 1, prs: {} }
+  const a = org({ prs: [{ number: 5, sha: 'a1', updated: ago(1), created: ago(1) }], commits: { 5: [c('a1', 2)] } })
+  await a.run(state)
+  assert.equal(a.sent.length, 0)
+  const b = org({ prs: [{ number: 5, sha: 'b2', updated: ago(0.5), created: ago(1) }], commits: { 5: [c('a1', 2), c('b2', 0.5)] } })
+  await b.run(state)
+  assert.equal(b.sent[0].author.name, 'bob added 1 commit')
 })
-test('a Discord problem never stops the bot or shows the address', async () => {
-  assert.deepEqual((await push({ notify: null })).logs, ['Discord is not set up.'])
-  assert.match((await push({ notify: async () => { throw new Error('Discord returned 500') } })).logs[0], /not sent: Discord returned 500/)
+test('comments, rewritten commits, own branches and bots are handled', async () => {
+  const state = { version: 1, prs: { 'o/r#5': { sha: 'a1', seen: ago(5) } } }
+  const go = async (x, commits = [c('a1', 9), c('b2', 1)]) => { const o = org({ prs: [{ number: 5, sha: 'b2', updated: ago(1), created: ago(9), ...x }], commits: { 5: commits } }); await o.run(structuredClone(state)); return o.sent }
+  assert.equal((await go({ sha: 'a1' })).length, 0)
+  assert.equal((await go({ from: 'o/r' })).length, 0)
+  assert.equal((await go({ gone: true })).length, 0)
+  assert.equal((await go({ user: user('dependabot[bot]', 'Bot') })).length, 0)
+  assert.match((await go({}, [c('b2', 1)]))[0].author.name, /updated the commits/)
+})
+test('a message that failed is tried again next time', async () => {
+  const pr = { number: 5, sha: 'b2', updated: ago(1), created: ago(9) }, commits = { 5: [c('a1', 9), c('b2', 1)] }
+  const bad = org({ prs: [pr], commits, fail: true })
+  const state = await bad.run({ version: 1, prs: { 'o/r#5': { sha: 'a1', seen: ago(5) } } })
+  assert.match(bad.logs.join(), /returned 500/)
+  const good = org({ prs: [pr], commits })
+  await good.run(state)
+  assert.equal(good.sent.length, 1)
+})
+test('the Discord address is checked and never shown', async () => {
   const seen = []
   const url = 'https://discord.com/api/webhooks/123/top-secret'
   await discord(url + '/github', async (u, o) => (seen.push(u, JSON.parse(o.body)), { ok: true }))({ title: 'x' })

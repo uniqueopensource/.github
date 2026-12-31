@@ -15,7 +15,7 @@ One bot for all UniqueOSS projects. It runs on GitHub Actions, so there is no se
 | A maintainer comments `/unassign @name` | That person is removed from the issue or pull request |
 | A pull request is opened | Labels are added from the changed files |
 | Checks fail on a pull request | One comment names the failed step and tests. It is updated when the checks run again |
-| A contributor adds commits to an open pull request | A message in Discord. Discord does not show these by itself |
+| Someone adds commits to an open pull request from their fork, in any public repository | A message in Discord, usually within 5 to 15 minutes. Discord does not show these by itself |
 | A contributor's pull request is merged | Thanks, and a link to a free `good first issue` |
 | A contributor has waited 2 days for an answer | The `needs reply` label. It is removed after a maintainer answers |
 | A project has `.github/planned-issues.json` | One issue from that list every 2 hours, 10 a day at most, until all are posted |
@@ -42,7 +42,7 @@ In a project, open **Actions, UniqueOSS bot, Run workflow** and choose a task.
 4. In the organization settings, open **Secrets and variables, Actions**. Add the variable `BOT_CLIENT_ID` and the secret `BOT_PRIVATE_KEY` with the full text of the key file. Give the projects and this repository access.
 5. For the weekly summary, install the app on one private repository too, and add the variable `BOT_SUMMARY_REPO`, for example `uniqueopensource/name`.
 
-6. For Discord messages about new commits, add the secret `DISCORD_WEBHOOK` with the address of a Discord webhook. A project also needs `requested` under `workflow_run` and the secret in its workflow file. Without the secret nothing is sent, and a problem with Discord never stops the bot.
+6. For Discord messages about new commits, add the secret `DISCORD_WEBHOOK` with the address of a Discord webhook. `commits-to-discord.yml` watches every public repository, so projects need no change. To test it, run it by hand with **test** ticked.
 
 Until step 4 is done, the bot's jobs are skipped. Release notes work without the app. Never commit the private key.
 

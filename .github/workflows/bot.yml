@@ -10,8 +10,6 @@ on:
     secrets:
       BOT_PRIVATE_KEY:
         required: false
-      DISCORD_WEBHOOK:
-        required: false
 permissions: {}
 jobs:
   bot:
@@ -40,4 +38,3 @@ jobs:
           BOT_TOKEN: ${{ steps.app.outputs.token }}
           ACTIONS_TOKEN: ${{ github.token }}
           TEST_COMMAND: ${{ inputs.test-command }}
-          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}

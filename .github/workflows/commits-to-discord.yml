@@ -1,0 +1,45 @@
+name: New commits to Discord
+# Watches open pull requests in every public repository of the organization.
+# Discord does not show commits that are added to a pull request later.
+on:
+  schedule:
+    - cron: '3-58/5 * * * *'
+  workflow_dispatch:
+    inputs:
+      test:
+        description: Also send a test message to Discord
+        type: boolean
+        default: false
+permissions: {}
+concurrency:
+  group: commits-to-discord
+  cancel-in-progress: false
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      # Remembers the last commit of each pull request between runs.
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: state.json
+          key: commits-to-discord-${{ github.run_id }}
+          restore-keys: commits-to-discord-
+      - id: watch
+        run: node bot/commits.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          ORG: uniqueopensource
+          STATE: state.json
+          TEST: ${{ inputs.test }}
+      - if: steps.watch.outputs.changed == 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: state.json
+          key: commits-to-discord-${{ github.run_id }}
