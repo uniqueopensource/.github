@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { bot, weekly } from './tasks.mjs'
+import { bot, weekly, postSlowly } from './tasks.mjs'
 import * as lib from './lib.mjs'
 import { discord } from './discord.mjs'
 import { watch } from './commits.mjs'
@@ -354,4 +354,28 @@ test('the weekly summary refuses a public repository', async () => {
   await weekly({ api: h.api, target: 'o/private', repos: ['o/r'], now: () => NOW, log() {} })
   assert.match(h.calls[0][2].body, /Issues waiting for a reply: 1/)
   await assert.rejects(weekly({ api: hub({ isPrivate: false }).api, target: 'o/pub', repos: [], now: () => NOW }), /must be private/)
+})
+test('the slow plan takes turns, stops in time and ends when GitHub refuses', async () => {
+  const run = async ({ until, turns = 5, refuse, broken }) => {
+    let time = NOW
+    const posted = [], store = { 'o/a': [], 'o/b': [] }, plan = { 'o/a': ['A1', 'A2', 'A3'], 'o/b': ['B1'] }
+    const repoOf = (p) => p.split('/').slice(2, 4).join('/')
+    const api = {
+      get: async (p) => { if (broken === repoOf(p)) throw new Error('down'); return { content: Buffer.from(JSON.stringify(plan[repoOf(p)].map((t) => ({ title: t, body: 'Text ' + t })))).toString('base64') } },
+      all: async (p) => store[repoOf(p)],
+      post: async (p, b) => { if (refuse) throw Object.assign(new Error('no'), { status: 403 }); posted.push(b.title); store[repoOf(p)].push({ title: b.title, body: b.body, user: { type: 'Bot' }, created_at: new Date(time).toISOString() }); return { number: 1 } },
+    }
+    const error = await postSlowly({ api, repos: ['o/a', 'o/b'], until: new Date(NOW + until * 60e3).toISOString(), minutes: 20, turns, now: () => time, wait: async (ms) => { time += ms }, log() {} }).then(() => '', (e) => e.message)
+    return [posted.join(' '), error]
+  }
+  assert.deepEqual(await run({ until: 1000 }), ['A1 B1 A2 A3', ''])
+  assert.deepEqual(await run({ until: 30 }), ['A1 B1', ''])
+  assert.deepEqual(await run({ until: -1 }), ['', ''])
+  assert.deepEqual(await run({ until: 1000, refuse: true }), ['', 'no'])
+  assert.deepEqual(await run({ until: 1000, broken: 'o/a' }), ['B1', ''])
+})
+test('the hourly run leaves projects of the slow plan alone', async () => {
+  const h = hub({ issues: [], contents: [{ title: 'Plan 1', body: 'One' }] })
+  await bot({ api: h.api, repo: 'o/r', now: () => NOW, log() {}, slow: true }).handle('schedule', {})
+  assert.equal(h.calls.filter((c) => c[0] === 'POST' || c[1]?.endsWith?.('/issues')).length, 0)
 })

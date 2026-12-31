@@ -11,7 +11,7 @@ const names = (item) => (item.labels ?? []).map((l) => l.name)
 
 const sleep = (ms) => new Promise((done) => setTimeout(done, ms))
 
-export function bot({ api, actions = api, repo, now = Date.now, wait = sleep, log = console.log, testCommand = '' }) {
+export function bot({ api, actions = api, repo, now = Date.now, wait = sleep, log = console.log, testCommand = '', slow = false }) {
   const base = `/repos/${repo}`
   const roles = new Map()
   async function maintainer(user) {
@@ -220,6 +220,7 @@ export function bot({ api, actions = api, repo, now = Date.now, wait = sleep, lo
 
   /** Posts one planned issue, but never two close together. */
   async function nextPlanned() {
+    if (slow) return // bot/slow-plan.json decides when this project posts
     const file = await planFile()
     if (!file) return
     const planned = readPlan(file)
@@ -307,7 +308,34 @@ export function bot({ api, actions = api, repo, now = Date.now, wait = sleep, lo
     if (name === 'workflow_dispatch' && inputs.task === 'check-now') return hourly()
     log('Nothing to do for this event.')
   }
-  return { handle, summary, draftRelease, planReady, postHour }
+  /** The planned issues that are not posted yet, and when the bot opened its last issue. */
+  async function planned() {
+    const file = await planFile()
+    if (!file) return { left: [], last: 0 }
+    const issues = await api.all(`${base}/issues?state=all`, 50)
+    const mine = issues.filter((i) => i.user?.type === 'Bot' && !i.pull_request).map((i) => Date.parse(i.created_at))
+    return { left: readPlan(file).filter((p) => !isPosted(p, issues)), last: Math.max(0, ...mine) }
+  }
+  return { handle, summary, draftRelease, planReady, postHour, planned, postOne }
+}
+
+/** Posts one issue at a time over several projects, always in the one that waited longest, until a fixed time. */
+export async function postSlowly({ api, actions = api, repos, until, minutes, turns, now = Date.now, wait = sleep, log = console.log }) {
+  if (!(minutes >= 5) || !Number.isFinite(Date.parse(until))) throw new Error('slow-plan.json needs minutes, 5 or more, and a time in until.')
+  for (let turn = 0; turn < turns; turn++) {
+    if (now() >= Date.parse(until)) return log('The time in slow-plan.json is over.')
+    const waiting = []
+    for (const repo of repos) {
+      const b = bot({ api, actions, repo, now, log: (t) => log(`${repo}: ${t}`) })
+      // One project that cannot be read must not stop the others.
+      try { waiting.push({ b, ...(await b.planned()) }) } catch (e) { log(`${repo} was left out: ${e.message}`) }
+    }
+    const [next] = waiting.filter((w) => w.left.length).sort((a, b) => a.last - b.last)
+    if (!next && waiting.length === repos.length) return log('Every planned issue is posted.')
+    // If GitHub refuses an issue, this error ends the run, and nothing more is posted.
+    if (next) await next.b.postOne(next.left[0])
+    await wait(minutes * 60e3)
+  }
 }
 
 export async function weekly({ api, target, repos, now = Date.now, log = console.log }) {

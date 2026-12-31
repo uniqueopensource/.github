@@ -1,0 +1,14 @@
+{
+  "until": "2027-01-03T18:30:00Z",
+  "minutes": 20,
+  "repos": [
+    "uniqueopensource/wikeep",
+    "uniqueopensource/need",
+    "uniqueopensource/windowssetupdoctor",
+    "uniqueopensource/DiffReceipt",
+    "uniqueopensource/unique-sheetreview",
+    "uniqueopensource/ING",
+    "uniqueopensource/Keel",
+    "uniqueopensource/permissionproof"
+  ]
+}
