@@ -230,8 +230,19 @@ export function bot({ api, actions = api, repo, now = Date.now, wait = sleep, lo
     if (next) await postOne(next)
   }
 
+  /** Whether the bot already opened as many issues in the last 24 hours as it may. No number means no limit. */
+  const dayIsFull = (issues, perDay) => perDay > 0 && issues.filter((i) => i.user?.type === 'Bot' && !i.pull_request && now() - Date.parse(i.created_at) < 864e5).length >= perDay
+
+  /** Whether there is a planned issue that may be posted now. */
+  async function planReady(perDay = 0) {
+    const file = await planFile()
+    if (!file) return false
+    const issues = await api.all(`${base}/issues?state=all`, 50)
+    return readPlan(file).some((p) => !isPosted(p, issues)) && !dayIsFull(issues, perDay)
+  }
+
   /** Posts planned issues evenly over one hour. The list is read again each time, so removing the file stops it. */
-  async function postHour(perHour) {
+  async function postHour(perHour, perDay = 0) {
     for (let n = 0; n < perHour; n++) {
       const file = await planFile()
       if (!file) return log('There is no list of planned issues.')
@@ -239,6 +250,7 @@ export function bot({ api, actions = api, repo, now = Date.now, wait = sleep, lo
       const issues = await api.all(`${base}/issues?state=all`, 50)
       const [next, ...more] = planned.filter((p) => !isPosted(p, issues))
       if (!next) return log('Every planned issue is posted.')
+      if (dayIsFull(issues, perDay)) return log(`${perDay} issues in 24 hours is the limit. The next run goes on.`)
       await postOne(next)
       if (more.length) await wait(3600e3 / perHour)
     }
@@ -295,7 +307,7 @@ export function bot({ api, actions = api, repo, now = Date.now, wait = sleep, lo
     if (name === 'workflow_dispatch' && inputs.task === 'check-now') return hourly()
     log('Nothing to do for this event.')
   }
-  return { handle, summary, draftRelease, postHour }
+  return { handle, summary, draftRelease, planReady, postHour }
 }
 
 export async function weekly({ api, target, repos, now = Date.now, log = console.log }) {

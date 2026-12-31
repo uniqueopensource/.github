@@ -250,6 +250,15 @@ test('post-plan spreads issues over the hour and stops at the end of the list', 
   assert.deepEqual(await run(plan(2), 5), [['Plan 0', 'Plan 1'], [12]])
   assert.deepEqual(await run(undefined, 5), [[], []])
 })
+test('a daily limit stops planned issues until the oldest one is a day old', async () => {
+  const contents = [{ title: 'New', body: 'New text' }]
+  const day = (oldest) => Array.from({ length: 30 }, (_, n) => issue(n + 1, { title: 'Old ' + n, user: user('uniqueoss[bot]', 'Bot'), created_at: ago(n ? 1 + n / 2 : oldest) }))
+  const run = async (issues, perDay, plan = contents) => { const h = hub({ issues, contents: plan }); const ready = await h.bot.planReady(perDay); await h.bot.postHour(1, perDay); return [ready, h.calls.filter((c) => c[1].endsWith('/issues')).length] }
+  assert.deepEqual(await run(day(23), 30), [false, 0])
+  assert.deepEqual(await run(day(25), 30), [true, 1])
+  assert.deepEqual(await run(day(23), 0), [true, 1])
+  assert.deepEqual(await run([], 30, null), [false, 0])
+})
 test('release notes are a draft, grouped, without mentions from titles', async () => {
   const pull = (number, title, label, merged) => ({ number, title, labels: label ? [{ name: label }] : [], merged_at: merged, user: user('ann') })
   const h = hub({ releases: [{ tag_name: 'v0.1.0', published_at: ago(100) }], pulls: [pull(1, 'Old', 'bug', ago(200)), pull(2, 'Fix @team crash', 'bug', ago(5)), pull(3, 'Rejected', '', null)] })

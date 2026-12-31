@@ -1,4 +1,4 @@
-import { readFile } from 'node:fs/promises'
+import { appendFile, readFile } from 'node:fs/promises'
 import { client } from './api.mjs'
 import { bot, weekly } from './tasks.mjs'
 
@@ -12,7 +12,8 @@ try {
   } else {
     const b = bot({ api, actions: client(env.ACTIONS_TOKEN || env.BOT_TOKEN), repo: env.GITHUB_REPOSITORY, testCommand: env.TEST_COMMAND ?? '' })
     if (mode === 'release') await b.draftRelease(env.INPUT_VERSION)
-    else if (mode === 'plan') await b.postHour(Math.min(10, Math.max(1, Number(env.PER_HOUR) || 5)))
+    else if (mode === 'plan') await b.postHour(Math.min(10, Math.max(1, Number(env.PER_HOUR) || 5)), Number(env.PER_DAY) || 0)
+    else if (mode === 'plan-ready') await appendFile(env.GITHUB_OUTPUT, `ready=${await b.planReady(Number(env.PER_DAY) || 0)}\n`)
     else {
       const event = JSON.parse(await readFile(env.GITHUB_EVENT_PATH, 'utf8'))
       await b.handle(env.GITHUB_EVENT_NAME, event, event.inputs ?? {})

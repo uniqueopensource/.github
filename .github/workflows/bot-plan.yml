@@ -2,13 +2,45 @@ name: Post planned issues
 # Posts .github/planned-issues.json of the calling project, 5 issues an hour.
 on:
   workflow_call:
+    inputs:
+      per-day:
+        description: At most this many in 24 hours. 0 means no limit.
+        type: number
+        default: 0
     secrets:
       BOT_PRIVATE_KEY:
         required: true
 permissions: {}
 jobs:
-  post:
+  ready:
     if: vars.BOT_CLIENT_ID != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      ready: ${{ steps.look.outputs.ready }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          repository: uniqueopensource/.github
+          ref: main
+          persist-credentials: false
+      - id: app
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ vars.BOT_CLIENT_ID }}
+          private-key: ${{ secrets.BOT_PRIVATE_KEY }}
+          permission-issues: write
+      - id: look
+        run: node bot/main.mjs plan-ready
+        env:
+          BOT_TOKEN: ${{ steps.app.outputs.token }}
+          ACTIONS_TOKEN: ${{ github.token }}
+          PER_DAY: ${{ inputs.per-day }}
+  post:
+    needs: ready
+    if: needs.ready.outputs.ready == 'true'
     # One hour after the other. A token lasts an hour, so each one gets its own.
     strategy:
       max-parallel: 1
@@ -36,3 +68,4 @@ jobs:
           BOT_TOKEN: ${{ steps.app.outputs.token }}
           ACTIONS_TOKEN: ${{ github.token }}
           PER_HOUR: 5
+          PER_DAY: ${{ inputs.per-day }}

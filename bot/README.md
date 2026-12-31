@@ -29,7 +29,7 @@ Issues and comments are handled right away. New and merged pull requests are che
 In a project, open **Actions, UniqueOSS bot, Run workflow** and choose a task.
 
 - `post-issues` posts one issue from the title and text you enter. Without a title it posts up to 5 from `.github/planned-issues.json`, a list of objects with `title`, `body` and `labels`. Issues that already exist are skipped. The hourly run also works through this list by itself, slowly, so that nobody gets a flood of notifications. Remove the file to stop it.
-- `post-plan` posts the whole list, 5 issues an hour and evenly spaced, for up to 10 hours. To stop it, cancel the run or remove the file.
+- `post-plan` posts the whole list, 5 issues an hour and evenly spaced, for up to 10 hours. To stop it, cancel the run or remove the file. A project can also run it on a schedule with a daily limit, `per-day`, as Wikeep does.
 - `release-notes` saves a draft release from the pull requests merged since the last release. Review it before you publish it.
 - `check-now` runs the hourly check of pull requests and slow replies now.
 
