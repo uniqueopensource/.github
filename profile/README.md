@@ -233,7 +233,7 @@ Also available as actions: [CTP](https://github.com/marketplace/actions/ctp-cont
 </p>
 
 <!-- CONTRIBUTORS:START -->
-<h2>Contributors <a href="https://github.com/orgs/uniqueopensource/repositories"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/contributors/count.svg" alt="43" height="20" align="top"/></a></h2>
+<h2>Contributors <a href="https://github.com/orgs/uniqueopensource/repositories"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/contributors/count.svg" alt="44" height="20" align="top"/></a></h2>
 <p>Thank you to everyone who has contributed to a UniqueOSS project.</p>
 <p>
   <a href="https://github.com/KPhanindraReddy" title="KPhanindraReddy"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/contributors/kphanindrareddy.svg" width="40" height="40" alt="KPhanindraReddy"/></a>
@@ -277,6 +277,7 @@ Also available as actions: [CTP](https://github.com/marketplace/actions/ctp-cont
   <a href="https://github.com/MakaBaka67" title="MakaBaka67"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/contributors/makabaka67.svg" width="40" height="40" alt="MakaBaka67"/></a>
   <a href="https://github.com/mingqian-lab" title="mingqian-lab"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/contributors/mingqian-lab.svg" width="40" height="40" alt="mingqian-lab"/></a>
   <a href="https://github.com/rickyjohndeluna-sys" title="rickyjohndeluna-sys"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/contributors/rickyjohndeluna-sys.svg" width="40" height="40" alt="rickyjohndeluna-sys"/></a>
+  <a href="https://github.com/SaltGardenia" title="SaltGardenia"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/contributors/saltgardenia.svg" width="40" height="40" alt="SaltGardenia"/></a>
   <a href="https://github.com/shmuelhizmi" title="shmuelhizmi"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/contributors/shmuelhizmi.svg" width="40" height="40" alt="shmuelhizmi"/></a>
   <a href="https://github.com/vurhdn" title="vurhdn"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/contributors/vurhdn.svg" width="40" height="40" alt="vurhdn"/></a>
 </p>
