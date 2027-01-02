@@ -233,7 +233,7 @@ Also available as actions: [CTP](https://github.com/marketplace/actions/ctp-cont
 </p>
 
 <!-- CONTRIBUTORS:START -->
-<h2>Contributors <a href="https://github.com/orgs/uniqueopensource/repositories"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/contributors/count.svg" alt="54" height="20" align="top"/></a></h2>
+<h2>Contributors <a href="https://github.com/orgs/uniqueopensource/repositories"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/contributors/count.svg" alt="55" height="20" align="top"/></a></h2>
 <p>Thank you to everyone who has contributed to a UniqueOSS project.</p>
 <p>
   <a href="https://github.com/KPhanindraReddy" title="KPhanindraReddy"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/contributors/kphanindrareddy.svg" width="40" height="40" alt="KPhanindraReddy"/></a>
@@ -283,6 +283,7 @@ Also available as actions: [CTP](https://github.com/marketplace/actions/ctp-cont
   <a href="https://github.com/elfbrg" title="elfbrg"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/contributors/elfbrg.svg" width="40" height="40" alt="elfbrg"/></a>
   <a href="https://github.com/IvanRichter" title="IvanRichter"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/contributors/ivanrichter.svg" width="40" height="40" alt="IvanRichter"/></a>
   <a href="https://github.com/Lazorisnotgood" title="Lazorisnotgood"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/contributors/lazorisnotgood.svg" width="40" height="40" alt="Lazorisnotgood"/></a>
+  <a href="https://github.com/loaff123" title="loaff123"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/contributors/loaff123.svg" width="40" height="40" alt="loaff123"/></a>
   <a href="https://github.com/Luffyfan789" title="Luffyfan789"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/contributors/luffyfan789.svg" width="40" height="40" alt="Luffyfan789"/></a>
   <a href="https://github.com/MakaBaka67" title="MakaBaka67"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/contributors/makabaka67.svg" width="40" height="40" alt="MakaBaka67"/></a>
   <a href="https://github.com/mingqian-lab" title="mingqian-lab"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/contributors/mingqian-lab.svg" width="40" height="40" alt="mingqian-lab"/></a>
