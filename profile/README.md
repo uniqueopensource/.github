@@ -238,8 +238,8 @@ Also available as actions: [CTP](https://github.com/marketplace/actions/ctp-cont
 <p>
   <a href="https://github.com/KPhanindraReddy" title="KPhanindraReddy"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/contributors/kphanindrareddy.svg" width="40" height="40" alt="KPhanindraReddy"/></a>
   <a href="https://github.com/A2-37" title="A2-37"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/contributors/a2-37.svg" width="40" height="40" alt="A2-37"/></a>
-  <a href="https://github.com/jamalstingray" title="jamalstingray"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/contributors/jamalstingray.svg" width="40" height="40" alt="jamalstingray"/></a>
   <a href="https://github.com/durgeshmatam" title="durgeshmatam"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/contributors/durgeshmatam.svg" width="40" height="40" alt="durgeshmatam"/></a>
+  <a href="https://github.com/jamalstingray" title="jamalstingray"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/contributors/jamalstingray.svg" width="40" height="40" alt="jamalstingray"/></a>
   <a href="https://github.com/Devesh-Yadav10" title="Devesh-Yadav10"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/contributors/devesh-yadav10.svg" width="40" height="40" alt="Devesh-Yadav10"/></a>
   <a href="https://github.com/Saksham576" title="Saksham576"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/contributors/saksham576.svg" width="40" height="40" alt="Saksham576"/></a>
   <a href="https://github.com/Murtuza-Chawala" title="Murtuza-Chawala"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/contributors/murtuza-chawala.svg" width="40" height="40" alt="Murtuza-Chawala"/></a>
