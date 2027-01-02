@@ -233,7 +233,7 @@ Also available as actions: [CTP](https://github.com/marketplace/actions/ctp-cont
 </p>
 
 <!-- CONTRIBUTORS:START -->
-<h2>Contributors <a href="https://github.com/orgs/uniqueopensource/repositories"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/contributors/count.svg" alt="47" height="20" align="top"/></a></h2>
+<h2>Contributors <a href="https://github.com/orgs/uniqueopensource/repositories"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/contributors/count.svg" alt="49" height="20" align="top"/></a></h2>
 <p>Thank you to everyone who has contributed to a UniqueOSS project.</p>
 <p>
   <a href="https://github.com/KPhanindraReddy" title="KPhanindraReddy"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/contributors/kphanindrareddy.svg" width="40" height="40" alt="KPhanindraReddy"/></a>
@@ -269,9 +269,11 @@ Also available as actions: [CTP](https://github.com/marketplace/actions/ctp-cont
   <a href="https://github.com/rickyjohndeluna-sys" title="rickyjohndeluna-sys"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/contributors/rickyjohndeluna-sys.svg" width="40" height="40" alt="rickyjohndeluna-sys"/></a>
   <a href="https://github.com/SaltGardenia" title="SaltGardenia"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/contributors/saltgardenia.svg" width="40" height="40" alt="SaltGardenia"/></a>
   <a href="https://github.com/sheawinkler" title="sheawinkler"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/contributors/sheawinkler.svg" width="40" height="40" alt="sheawinkler"/></a>
+  <a href="https://github.com/ThePeruCoder" title="ThePeruCoder"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/contributors/theperucoder.svg" width="40" height="40" alt="ThePeruCoder"/></a>
   <a href="https://github.com/Tushar7777op" title="Tushar7777op"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/contributors/tushar7777op.svg" width="40" height="40" alt="Tushar7777op"/></a>
   <a href="https://github.com/Viraj-Anand" title="Viraj-Anand"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/contributors/viraj-anand.svg" width="40" height="40" alt="Viraj-Anand"/></a>
   <a href="https://github.com/Vivekp088" title="Vivekp088"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/contributors/vivekp088.svg" width="40" height="40" alt="Vivekp088"/></a>
+  <a href="https://github.com/adamarfaoui" title="adamarfaoui"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/contributors/adamarfaoui.svg" width="40" height="40" alt="adamarfaoui"/></a>
   <a href="https://github.com/adityasingh09686" title="adityasingh09686"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/contributors/adityasingh09686.svg" width="40" height="40" alt="adityasingh09686"/></a>
   <a href="https://github.com/basanth741" title="basanth741"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/contributors/basanth741.svg" width="40" height="40" alt="basanth741"/></a>
   <a href="https://github.com/Beehtrix" title="Beehtrix"><img src="https://raw.githubusercontent.com/uniqueopensource/.github/main/profile/assets/contributors/beehtrix.svg" width="40" height="40" alt="Beehtrix"/></a>
